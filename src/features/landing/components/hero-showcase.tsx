@@ -36,7 +36,7 @@ export function HeroShowcase() {
       <div
         role="tablist"
         aria-label={t("tabsLabel")}
-        className="mx-auto flex gap-1 rounded-full border bg-card p-1"
+        className="mx-auto flex gap-1 rounded-full border border-landing-line bg-white p-1 shadow-sm"
       >
         {SLIDES.map((s, i) => (
           <button
@@ -48,10 +48,8 @@ export function HeroShowcase() {
             aria-controls="hero-slides"
             onClick={() => setCurrent(i)}
             className={cn(
-              "rounded-full px-4 py-1.5 text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-              current === i
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground",
+              "rounded-full px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-landing-primary/50 focus-visible:outline-none",
+              current === i ? "bg-landing-ink text-white" : "text-landing-muted hover:text-landing-ink",
             )}
           >
             {t(`tabs.${s}`)}
@@ -75,7 +73,7 @@ export function HeroShowcase() {
               priority={i === 0}
               aria-hidden={current !== i}
               className={cn(
-                "rounded-xl border shadow-lg transition-opacity duration-700 ease-in-out",
+                "rounded-2xl border border-landing-line shadow-xl shadow-landing-ink/10 transition-opacity duration-700 ease-in-out",
                 i > 0 && "absolute inset-0",
                 current === i ? "opacity-100" : "opacity-0",
               )}
@@ -87,7 +85,7 @@ export function HeroShowcase() {
           alt={t("booking")}
           width={390}
           height={844}
-          className="absolute right-0 bottom-0 w-[30%] rounded-2xl border-4 border-card shadow-xl lg:bottom-[-12%]"
+          className="absolute right-0 bottom-0 w-[30%] rounded-2xl border-4 border-white shadow-xl shadow-landing-ink/20 lg:bottom-[-12%]"
         />
       </div>
     </div>

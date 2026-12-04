@@ -8,8 +8,25 @@
   --color-background: var(--background);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
-  --color-brand-accent: var(--brand-accent);
   --color-brand-ink: var(--brand-ink);
+  --color-brand-fold: var(--brand-fold);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-indigo: var(--brand-indigo);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-landing-cyan-soft: var(--landing-cyan-soft);
+  --color-landing-cyan-ink: var(--landing-cyan-ink);
+  --color-landing-primary: var(--landing-primary);
+  --color-landing-primary-hover: var(--landing-primary-hover);
+  --color-landing-coral: var(--landing-coral);
+  --color-landing-coral-soft: var(--landing-coral-soft);
+  --color-landing-coral-ink: var(--landing-coral-ink);
+  --color-landing-soft: var(--landing-soft);
+  --color-landing-header: var(--landing-header);
+  --color-landing-ink: var(--landing-ink);
+  --color-landing-muted: var(--landing-muted);
+  --color-landing-bg: var(--landing-bg);
+  --color-landing-surface: var(--landing-surface);
+  --color-landing-line: var(--landing-line);
   --color-success-ink: var(--success-ink);
   --color-warning-ink: var(--warning-ink);
   --color-info-ink: var(--info-ink);
@@ -122,11 +139,31 @@
   --chart-4: oklch(0.52 0.17 295);
   --chart-5: oklch(0.56 0.1 190);
   --sidebar: oklch(1 0 0);
-  /* logo (design/brand) */
-  --brand: oklch(0.257 0.047 261);
+  /* logo (design/brand/visito-logo.svg, 2026-12-04) */
+  --brand: #080f38;
   --brand-foreground: oklch(1 0 0);
-  --brand-accent: oklch(0.804 0.083 183);
-  --brand-ink: oklch(0.257 0.047 261);
+  --brand-ink: #080f38;
+  --brand-violet: #5500f4;
+  --brand-indigo: #4b29fa;
+  --brand-cyan: #00b8ef;
+  --brand-fold: #3e00ca;
+  --brand-coral-from: #ff8a5c;
+  --brand-coral-to: #ff5470;
+  /* front page (designer redesign 2026-12): always light */
+  --landing-primary: #5b2eff;
+  --landing-primary-hover: #3f17d9;
+  --landing-coral: #ff6b5b;
+  --landing-coral-soft: #ffe7e3;
+  --landing-coral-ink: #b42d1e;
+  --landing-soft: #f1edff;
+  --landing-header: #0b1240;
+  --landing-ink: #080f38;
+  --landing-muted: #4a5072;
+  --landing-bg: #fafafd;
+  --landing-surface: #f4f4f9;
+  --landing-line: #e6e7f0;
+  --landing-cyan-soft: #e6f5fd;
+  --landing-cyan-ink: #0b6c96;
   --sidebar-foreground: oklch(0.21 0.015 260);
   --sidebar-primary: oklch(0.53 0.13 155);
   --sidebar-primary-foreground: oklch(0.99 0 0);
@@ -189,9 +226,6 @@
   --chart-5: oklch(0.74 0.1 190);
   --sidebar: oklch(0.2 0.006 260);
   /* logo: the navy wordmark turns light on dark backgrounds */
-  --brand: oklch(0.257 0.047 261);
-  --brand-foreground: oklch(1 0 0);
-  --brand-accent: oklch(0.804 0.083 183);
   --brand-ink: oklch(0.96 0.003 260);
   --sidebar-foreground: oklch(0.96 0.003 260);
   --sidebar-primary: oklch(0.72 0.14 155);

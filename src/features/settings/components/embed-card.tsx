@@ -27,7 +27,7 @@ export function EmbedCard({
     },
     {
       key: "button",
-      code: `<a href="${bookingUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 24px;border-radius:8px;background:#16233A;color:#fff;font:600 16px sans-serif;text-decoration:none">${t("buttonText")}</a>`,
+      code: `<a href="${bookingUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 24px;border-radius:8px;background:#080F38;color:#fff;font:600 16px sans-serif;text-decoration:none">${t("buttonText")}</a>`,
     },
   ] as const;
 

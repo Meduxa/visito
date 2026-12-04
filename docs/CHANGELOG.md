@@ -2,6 +2,18 @@
 
 All notable changes per phase. Newest on top.
 
+## New front page (2026-12-04)
+
+- visito.ge rebuilt from the designer's redesign: navy header, "who it's for" cards (salons, barbershops, dental clinics), the booking page and its three steps, features, data protection, three steps to start, prices, numbered questions, a violet closing banner and a navy footer. All texts in Georgian, English and Russian.
+- The hero keeps the real calendar and reports from the app (with the salon page on a phone), on a soft violet panel.
+- Prices are still read from `/admin/plans`; plan buttons now say "Start for free". Contact blocks appear only once a public email or phone is filled in.
+- Own colour set for the front page (decision 040).
+
+## New logo (2026-12-04)
+
+- Levan's final logo everywhere: the app header and sidebar, sign-in pages, landing page, favicon, installed-app (PWA) icons. All logo files are in `design/brand/`; the old calendar logo is kept as `old-visito-logo-2026-10.svg`.
+- Brand colours updated: navy `#080F38` (browser bar, installed app, offline page, the "book" button code for salon websites), gradient check, coral dot. The wordmark still turns light in dark mode.
+
 ## Fixes from test day 7 — ending (2026-11-27)
 
 Problems #64–#67 of `docs/test-plan.md`.

@@ -13,7 +13,7 @@ test("visitors land on the Georgian landing page; it leads to sign-up and sign-i
   await page.goto("/");
   await expect(page).toHaveURL(/\/ka$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ka");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("კლიენტები ონლაინ იწერებიან");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("ჯავშნები 24/7");
   for (const width of [320, 852]) {
     await page.setViewportSize({ width, height: 800 });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -25,8 +25,8 @@ test("visitors land on the Georgian landing page; it leads to sign-up and sign-i
   await page.getByRole("banner").getByRole("link", { name: "შესვლა" }).click();
   await expect(page).toHaveURL(/\/ka\/login$/);
   for (const [l, title] of [
-    ["en", "Clients book online"],
-    ["ru", "Клиенты записываются онлайн"],
+    ["en", "Bookings 24/7"],
+    ["ru", "Записи 24/7"],
   ] as const) {
     await page.goto(`/${l}`);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(title);
@@ -41,7 +41,7 @@ test("prices: the period switch gives the discount; choosing a plan opens sign-u
   await pricing.getByText("12 თვე").click();
   await expect(starter.getByText("31 ₾", { exact: true })).toBeVisible();
   await expect(starter.getByText("დაზოგეთ 20%")).toBeVisible();
-  await pricing.getByRole("link", { name: "პაკეტის არჩევა" }).nth(1).click();
+  await pricing.getByRole("link", { name: "დაიწყეთ უფასოდ" }).nth(1).click();
   await expect(page).toHaveURL(/\/ka\/signup$/);
 });
 

@@ -2407,20 +2407,22 @@
     "navLabel": "Page sections",
     "nav": {
       "features": "Features",
-      "pricing": "Prices",
-      "faq": "Questions"
+      "pricing": "Pricing",
+      "faq": "Questions",
+      "segments": "Who it's for"
     },
     "signIn": "Sign in",
     "cta": "Start free — 14 days",
     "ctaShort": "Start free",
     "demo": "See a salon's page",
     "hero": {
-      "kicker": "For beauty salons, barbershops and dental clinics",
-      "title": "Clients book online. You see the whole day in one calendar.",
-      "subtitle": "Your own booking page with prices and your team, SMS reminders that cut no-shows, and a calendar the whole team shares — made in Georgia, in Georgian.",
+      "kicker": "Made in Georgia, in Georgian",
+      "title": "Bookings 24/7 — without you lifting a finger",
+      "subtitle": "Online booking, SMS reminders and one shared calendar for beauty salons, barbershops and dental clinics.",
       "noCard": "No card needed",
-      "languages": "Georgian, English, Russian",
-      "eu": "Data stored in the EU"
+      "how": "How it works",
+      "allFeatures": "Every feature included",
+      "excel": "Import from Excel"
     },
     "shots": {
       "calendar": "The Visito calendar: a day of bookings by specialist",
@@ -2433,68 +2435,75 @@
       "reports": "Visito reports: money received, visits, no-shows and payment methods"
     },
     "features": {
-      "title": "Everything a salon needs in one place",
-      "subtitle": "Set it up in an evening. Works on a computer, a tablet and every phone.",
+      "title": "Everything running a business needs — in one place",
+      "subtitle": "One system for bookings, clients, the team and the income.",
       "website": {
-        "title": "Your own website",
-        "text": "A page with your photos, prices and team at yourname.visito.ge — perfect for your Instagram bio and a QR code at the desk."
+        "title": "Your own booking page",
+        "text": "Your own address name.visito.ge — for your Instagram bio and QR code."
       },
       "booking": {
         "title": "Online booking 24/7",
-        "text": "Clients choose a service, a specialist and a free time themselves. Double bookings are impossible."
+        "text": "Service, specialist and time — with no double bookings."
       },
       "sms": {
-        "title": "SMS reminders",
-        "text": "Automatic reminders before the visit. Clients can move or cancel with a link — no calls needed."
+        "title": "Automatic SMS",
+        "text": "Confirmation, reminder and rescheduling by link."
       },
       "clients": {
         "title": "Client base",
-        "text": "Visit history, notes, consents and birthdays. Bring your clients over from Excel in minutes."
+        "text": "Visit history, notes, consents, birthdays."
       },
       "checkout": {
         "title": "Checkout and reports",
-        "text": "Cash, card, split payments and tips; a daily cash summary and monthly reports in Excel."
+        "text": "Cash, card, split payment and tips. Daily and monthly reports."
       },
       "team": {
-        "title": "Your team on their phones",
-        "text": "Each specialist sees their own day. You decide who sees clients and money."
+        "title": "Team access",
+        "text": "Each specialist sees their own day; the management decides who sees what."
       },
       "dental": {
-        "title": "Dental clinics too",
-        "text": "Chairs and rooms, longer visits, treatment notes only doctors can read."
+        "title": "For dentistry",
+        "text": "Chairs, rooms, long appointments and private notes."
       },
       "privacy": {
-        "title": "Safe and lawful",
-        "text": "Every business is strictly separate, with marketing consent, unsubscribe and an audit log."
-      }
+        "title": "Security",
+        "text": "Separated data, marketing consent and an activity log."
+      },
+      "kicker": "Features"
     },
     "yours": {
-      "title": "Your clients stay yours",
-      "text": "Visito is not a marketplace. Your page never lists other salons, competitors' discounts or ads. Clients come to you — and their data belongs to you.",
-      "noCompetitors": "No competitors on your page",
-      "export": "Download or delete your data at any time",
-      "law": "Stored in the EU, following Georgia's personal data law"
+      "title": "The data belongs to the business, not the platform",
+      "text": "Visito is not a marketplace: no competitors appear on your booking page and your client base is never shared with other businesses.",
+      "noCompetitors": "No competitors shown",
+      "export": "Export your data any time",
+      "kicker": "Data protection",
+      "delete": "Full deletion — on request"
     },
     "steps": {
       "1": {
         "title": "Sign up in two minutes",
-        "text": "Choose salon or clinic and name your business."
+        "text": "14 days free, every feature, no card details."
       },
       "2": {
-        "title": "Add services and your team",
-        "text": "Type them in or import your price list from Excel."
+        "title": "Add services and the team",
+        "text": "Your existing client base comes in with one Excel file."
       },
       "3": {
-        "title": "Share your link",
-        "text": "Put it in Instagram, print the QR code — bookings start coming in."
-      }
+        "title": "Share the link",
+        "text": "In your Instagram bio or as a QR code — and the bookings come in on their own."
+      },
+      "kicker": "Getting started",
+      "title": "Three steps to your first online booking",
+      "step": "Step {n}",
+      "minutes": "2 minutes",
+      "excel": "Excel import"
     },
     "pricing": {
-      "title": "Simple prices",
-      "subtitle": "Start with 14 days free with everything included. No card needed.",
+      "title": "Clear prices, no extra costs",
+      "subtitle": "The longer the period, the bigger the discount.",
       "perMonth": "/ month",
       "staffUnlimited": "Any number of specialists",
-      "sms": "{count} SMS a month included",
+      "sms": "{count} SMS per month",
       "trialTitle": "14 days free, everything included",
       "soon": "Prices will be announced soon. Start your free trial now — we'll tell you before anything changes.",
       "periodLabel": "Choose a period and get a discount",
@@ -2503,60 +2512,130 @@
       "save": "Save {percent}%",
       "total": "{total} for {months} months",
       "staffExactly": "{count, plural, one {# specialist} other {# specialists}}",
-      "staffRange": "{from} to {to} specialists",
-      "choose": "Choose plan",
+      "staffRange": "{from}–{to} specialists",
+      "choose": "Start for free",
       "features": {
-        "online": "Online bookings 24/7",
-        "website": "A website with your business name",
-        "management": "Calendar, clients and checkout",
-        "reports": "Reports and analytics",
-        "marketingSms": "Promotional SMS to clients",
-        "payroll": "Payroll: salary, % of services, tips, payments",
-        "app": "App on the phone (iPhone and Android)"
+        "website": "Online booking page",
+        "marketingSms": "Marketing SMS",
+        "payroll": "Payroll"
       },
       "premium": {
         "name": "Premium",
         "price": "Custom",
-        "for": "For chains and large clinics",
+        "for": "For large chains and clinics",
         "features": {
-          "staff": "Any number of specialists",
-          "everything": "Everything in Standard",
-          "sms": "SMS amount by agreement",
-          "onboarding": "Personal setup and team training",
+          "staff": "Unlimited specialists",
+          "sms": "SMS in the volume you need",
+          "onboarding": "Personal onboarding",
           "support": "Priority support"
-        }
-      }
+        },
+        "priceNote": "Price depends on the size of the chain"
+      },
+      "kicker": "Pricing",
+      "monthly": "Monthly",
+      "billedMonthly": "Billed monthly",
+      "forOne": "For one specialist",
+      "forTeam": "For teams of {from}–{to} specialists",
+      "forAll": "For teams of any size",
+      "contact": "Contact us",
+      "footnote": "Every plan starts with a 14-day free trial · Card payments via Flitt (TBC Group)"
     },
     "faq": {
-      "title": "Questions",
       "card": {
         "q": "Do I need a card for the trial?",
-        "a": "No. Sign up with your email; the 14 days start right away."
+        "a": "No. You use every feature for 14 days without entering a card."
       },
       "phone": {
         "q": "Does it work on a phone?",
-        "a": "Yes. Visito works in any browser and can be added to the home screen of an iPhone or Android phone like an app."
+        "a": "Yes. Visito works in the phone's browser and can be added to the home screen like an app."
       },
       "sms": {
         "q": "How do the SMS reminders work?",
-        "a": "Visito sends reminders automatically before each visit, in your salon's language and with its name. Every plan includes SMS each month."
+        "a": "After booking, the client automatically gets a confirmation, and a reminder before the visit. The SMS has a link to reschedule or cancel."
       },
       "data": {
         "q": "Is my clients' data safe?",
-        "a": "Each business is strictly separated, the data is encrypted and kept on servers in the EU. You can download or delete it at any time."
+        "a": "Each business's data is separated from the others, stored in the EU, and actions are recorded in a log. You can export or fully delete it at any time."
       },
       "switch": {
         "q": "Can I move from my current program?",
-        "a": "Yes. Import your clients, price list and future bookings from Excel or CSV — nobody gets an SMS during the import."
+        "a": "Yes. Clients, the price list and upcoming bookings come in with an Excel file, so you don't have to type them again."
       },
       "dental": {
         "q": "Is it suitable for a dental clinic?",
-        "a": "Yes. Book by chair or room, plan longer visits, and keep treatment notes that only doctors and the owner can read."
+        "a": "Yes: chair and room management, long appointments and treatment notes that only doctors can see."
+      },
+      "kicker": "FAQ",
+      "title": "Frequently asked questions",
+      "subtitle": "Short answers to what salons and clinics ask us most often.",
+      "more": {
+        "title": "Didn't find your answer?",
+        "text": "Write to us — we're happy to help.",
+        "cta": "Write to us"
       }
     },
     "final": {
-      "title": "Try Visito in your salon",
-      "text": "14 days free. Set up in an evening; your clients book tomorrow."
+      "title": "Let your clients book online today",
+      "text": "14 days free. No card needed."
+    },
+    "segments": {
+      "kicker": "Who it's for",
+      "title": "One system — shaped to your kind of business",
+      "text": "Salon, barbershop or clinic — each gets its own tools.",
+      "chair": "Chair {n}",
+      "salon": {
+        "title": "Beauty salons",
+        "text": "Several specialists, one calendar. Everyone sees their own day; the management sees everything.",
+        "tags": {
+          "a": "Shared calendar",
+          "b": "Team access"
+        }
+      },
+      "barber": {
+        "title": "Barbershops",
+        "text": "Quick booking from Instagram and fewer no-shows — everyone gets an SMS reminder.",
+        "tags": {
+          "a": "Link in bio",
+          "b": "SMS reminder"
+        },
+        "bio": "Instagram bio",
+        "booked": "Booked"
+      },
+      "dental": {
+        "title": "Dental clinics",
+        "text": "Chairs and rooms, long appointments and treatment notes only the doctor can see.",
+        "tags": {
+          "a": "Chair management",
+          "b": "Private notes"
+        }
+      }
+    },
+    "page": {
+      "kicker": "Your booking page",
+      "title": "One link — in your Instagram bio, on a QR code, everywhere",
+      "text": "Your own page at your own address — yoursalon.visito.ge. Clients choose the service, the specialist and the time themselves — double bookings can't happen.",
+      "address": "yoursalon",
+      "example": "See an example",
+      "steps": {
+        "1": {
+          "title": "Clients book 24/7",
+          "text": "Service, specialist, free time — in a few taps, without a phone call."
+        },
+        "2": {
+          "title": "SMS confirmation and reminder",
+          "text": "Sent automatically — you don't have to send anything."
+        },
+        "3": {
+          "title": "Reschedule or cancel — by link",
+          "text": "Clients change the visit themselves and the calendar updates at once."
+        }
+      }
+    },
+    "footer": {
+      "tagline": "Online booking platform for salons, barbershops and clinics. Made in Georgia.",
+      "contact": "Contact",
+      "legal": "Legal",
+      "languages": "Language"
     }
   },
   "notifications": {

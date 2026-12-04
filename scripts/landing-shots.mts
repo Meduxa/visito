@@ -27,7 +27,10 @@ for (const locale of ["ka", "en", "ru"]) {
   await desk.locator("#password").fill("Demo-Visito-2026");
   await desk.locator("form button[type=submit]").click();
   await desk.waitForURL(`**/${locale}/dashboard`);
-  const day = new Date(Date.now() + 86_400_000).toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" });
+  // SHOTS_DAY=YYYY-MM-DD picks a day with demo visits once tomorrow has none
+  const day =
+    process.env.SHOTS_DAY ??
+    new Date(Date.now() + 86_400_000).toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" });
   await desk.goto(`${BASE}/${locale}/calendar?view=day&date=${day}`);
   await desk.waitForLoadState("networkidle");
   await desk.addStyleTag({ content: HIDE_DEV });

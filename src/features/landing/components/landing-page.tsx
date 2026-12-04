@@ -609,7 +609,7 @@ export async function LandingPage({ plans, demoUrl }: { plans: LandingPlan[]; de
           <div className="flex flex-col gap-3">
             <h2 className="font-semibold text-foreground">{t("footer.legal")}</h2>
             {/* company details, card marks, legal links (card payment providers check these) */}
-            <CompanyFooter />
+            <CompanyFooter contacts={false} />
           </div>
         </div>
         <div className="border-t border-white/10">

@@ -2,6 +2,13 @@
 
 All notable changes per phase. Newest on top.
 
+## Company details for card payments (2026-12-04)
+
+- For Flitt: the front page footer and the legal pages show who runs Visito — I/E Levan Medoshvili, info@visito.ge, +995 591 31 43 16 (`src/lib/company.ts`). The ID code and address are not published yet.
+- Terms, privacy policy and payment rules name the I/E and add the phone; legal version 2026-12-04.
+- The front page's "write to us" card and the Premium "contact us" button now work (email link).
+- Subscription: the "stop autopay" confirmation button says "Turn off" instead of "Delete". Tested a real Flitt test-mode payment with Visito's own test merchant: payment approved, plan activated, autopay stop cancels the schedule at Flitt.
+
 ## New front page (2026-12-04)
 
 - visito.ge rebuilt from the designer's redesign: navy header, "who it's for" cards (salons, barbershops, dental clinics), the booking page and its three steps, features, data protection, three steps to start, prices, numbered questions, a violet closing banner and a navy footer. All texts in Georgian, English and Russian.

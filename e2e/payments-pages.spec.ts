@@ -30,7 +30,7 @@ test("all four legal documents open; Russian shows the English text with a note"
     await page.goto(path);
     await expect(page.getByRole("heading", { name: title, level: 1 })).toBeVisible();
     await expect(
-      page.getByText("ვერსია: 2026-11-14").or(page.getByText("Version: 2026-11-14")),
+      page.getByText("ვერსია: 2026-12-04").or(page.getByText("Version: 2026-12-04")),
     ).toBeVisible();
   }
   await page.goto("/ru/legal/terms");

@@ -6,8 +6,10 @@ import { COMPANY, legalName } from "@/lib/company";
 
 // Company details, card marks and the legal links: what card payment providers
 // (Flitt) look for on the website. On the main page and the legal pages.
-export async function CompanyFooter() {
+export async function CompanyFooter({ contacts = true }: { contacts?: boolean } = {}) {
   const t = await getTranslations();
+  const phone = contacts ? COMPANY.phone : "";
+  const email = contacts ? COMPANY.email : "";
   const lines = [
     legalName(await getLocale()),
     COMPANY.idCode && t("company.idCode", { code: COMPANY.idCode }),
@@ -15,19 +17,19 @@ export async function CompanyFooter() {
   ].filter(Boolean);
   return (
     <div className="flex flex-col gap-3 text-xs text-muted-foreground" data-testid="company-footer">
-      {(lines.length > 0 || COMPANY.phone || COMPANY.email) && (
+      {(lines.length > 0 || phone || email) && (
         <address className="flex flex-wrap gap-x-4 gap-y-1 not-italic">
           {lines.map((l) => (
             <span key={l}>{l}</span>
           ))}
-          {COMPANY.phone && (
-            <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className="underline">
-              {COMPANY.phone}
+          {phone && (
+            <a href={`tel:${phone.replace(/\s/g, "")}`} className="underline">
+              {phone}
             </a>
           )}
-          {COMPANY.email && (
-            <a href={`mailto:${COMPANY.email}`} className="underline">
-              {COMPANY.email}
+          {email && (
+            <a href={`mailto:${email}`} className="underline">
+              {email}
             </a>
           )}
         </address>

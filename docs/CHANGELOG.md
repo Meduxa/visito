@@ -2,6 +2,11 @@
 
 All notable changes per phase. Newest on top.
 
+## ID code and address for Flitt (2026-12-05)
+
+- Terms §2 now state the I/E's identification code and legal address (Tbilisi, Sopiko Chiaureli St 9); the privacy policy gives the controller's address. Legal version 2026-12-05.
+- The footer (front page and legal pages) shows the address next to the name, in each language. The ID code stays only in the terms.
+
 ## Company details for card payments (2026-12-04)
 
 - For Flitt: the front page footer and the legal pages show who runs Visito — I/E Levan Medoshvili, info@visito.ge, +995 591 31 43 16 (`src/lib/company.ts`). The ID code and address are not published yet.

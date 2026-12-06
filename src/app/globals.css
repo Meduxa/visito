@@ -13,6 +13,8 @@
   --color-brand-violet: var(--brand-violet);
   --color-brand-indigo: var(--brand-indigo);
   --color-brand-cyan: var(--brand-cyan);
+  --color-brand-coral-from: var(--brand-coral-from);
+  --color-brand-coral-to: var(--brand-coral-to);
   --color-landing-cyan-soft: var(--landing-cyan-soft);
   --color-landing-cyan-ink: var(--landing-cyan-ink);
   --color-landing-primary: var(--landing-primary);
@@ -104,14 +106,15 @@
   --card-foreground: oklch(0.21 0.015 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.015 260);
-  --primary: oklch(0.53 0.13 155);
+  /* app brand colour = the logo / front-page indigo (decision 041; was green 155) */
+  --primary: oklch(0.517 0.277 280);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.955 0.004 250);
   --secondary-foreground: oklch(0.21 0.015 260);
   --muted: oklch(0.955 0.004 250);
   --muted-foreground: oklch(0.5 0.015 260);
-  --accent: oklch(0.955 0.03 155);
-  --accent-foreground: oklch(0.4 0.1 155);
+  --accent: oklch(0.955 0.03 285);
+  --accent-foreground: oklch(0.44 0.2 280);
   --destructive: oklch(0.56 0.2 27);
   --destructive-soft: oklch(0.95 0.03 27);
   --success: oklch(0.53 0.13 155);
@@ -132,11 +135,11 @@
   --status-in-progress-ink: oklch(0.46 0.17 295);
   --border: oklch(0.915 0.006 250);
   --input: oklch(0.89 0.008 250);
-  --ring: oklch(0.53 0.13 155);
-  --chart-1: oklch(0.53 0.13 155);
+  --ring: oklch(0.517 0.277 280);
+  --chart-1: oklch(0.517 0.277 280);
   --chart-2: oklch(0.55 0.15 250);
   --chart-3: oklch(0.62 0.14 65);
-  --chart-4: oklch(0.52 0.17 295);
+  --chart-4: oklch(0.53 0.13 155);
   --chart-5: oklch(0.56 0.1 190);
   --sidebar: oklch(1 0 0);
   /* logo (design/brand/visito-logo.svg, 2026-12-04) */
@@ -165,12 +168,12 @@
   --landing-cyan-soft: #e6f5fd;
   --landing-cyan-ink: #0b6c96;
   --sidebar-foreground: oklch(0.21 0.015 260);
-  --sidebar-primary: oklch(0.53 0.13 155);
+  --sidebar-primary: oklch(0.517 0.277 280);
   --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.955 0.03 155);
-  --sidebar-accent-foreground: oklch(0.4 0.1 155);
+  --sidebar-accent: oklch(0.955 0.03 285);
+  --sidebar-accent-foreground: oklch(0.44 0.2 280);
   --sidebar-border: oklch(0.915 0.006 250);
-  --sidebar-ring: oklch(0.53 0.13 155);
+  --sidebar-ring: oklch(0.517 0.277 280);
   --staff-green: oklch(0.62 0.17 150);
   --staff-teal: oklch(0.64 0.13 192);
   --staff-sky: oklch(0.68 0.15 232);
@@ -190,14 +193,14 @@
   --card-foreground: oklch(0.96 0.003 260);
   --popover: oklch(0.235 0.006 260);
   --popover-foreground: oklch(0.96 0.003 260);
-  --primary: oklch(0.72 0.14 155);
-  --primary-foreground: oklch(0.18 0.03 155);
+  --primary: oklch(0.72 0.15 282);
+  --primary-foreground: oklch(0.18 0.04 282);
   --secondary: oklch(0.26 0.006 260);
   --secondary-foreground: oklch(0.96 0.003 260);
   --muted: oklch(0.26 0.006 260);
   --muted-foreground: oklch(0.72 0.01 260);
-  --accent: oklch(0.3 0.05 155);
-  --accent-foreground: oklch(0.86 0.09 155);
+  --accent: oklch(0.3 0.08 282);
+  --accent-foreground: oklch(0.86 0.08 282);
   --destructive: oklch(0.68 0.18 25);
   --destructive-soft: oklch(0.3 0.07 25);
   --success: oklch(0.72 0.14 155);
@@ -218,22 +221,22 @@
   --status-in-progress-ink: oklch(0.8 0.11 295);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.72 0.14 155);
-  --chart-1: oklch(0.72 0.14 155);
+  --ring: oklch(0.72 0.15 282);
+  --chart-1: oklch(0.72 0.15 282);
   --chart-2: oklch(0.72 0.12 250);
   --chart-3: oklch(0.78 0.13 75);
-  --chart-4: oklch(0.72 0.14 295);
+  --chart-4: oklch(0.72 0.14 155);
   --chart-5: oklch(0.74 0.1 190);
   --sidebar: oklch(0.2 0.006 260);
   /* logo: the navy wordmark turns light on dark backgrounds */
   --brand-ink: oklch(0.96 0.003 260);
   --sidebar-foreground: oklch(0.96 0.003 260);
-  --sidebar-primary: oklch(0.72 0.14 155);
-  --sidebar-primary-foreground: oklch(0.18 0.03 155);
-  --sidebar-accent: oklch(0.3 0.05 155);
-  --sidebar-accent-foreground: oklch(0.86 0.09 155);
+  --sidebar-primary: oklch(0.72 0.15 282);
+  --sidebar-primary-foreground: oklch(0.18 0.04 282);
+  --sidebar-accent: oklch(0.3 0.08 282);
+  --sidebar-accent-foreground: oklch(0.86 0.08 282);
   --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.72 0.14 155);
+  --sidebar-ring: oklch(0.72 0.15 282);
   --staff-green: oklch(0.74 0.17 150);
   --staff-teal: oklch(0.76 0.12 192);
   --staff-sky: oklch(0.78 0.13 232);
@@ -248,6 +251,21 @@
 
 /* Business website colour themes (owner picks one; decision 015). Only the
    brand colours change; text and surfaces stay the app's, so contrast holds. */
+[data-site-theme="emerald"] {
+  /* salons keep the original green; the app itself moved to indigo (decision 041) */
+  --primary: oklch(0.53 0.13 155);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.955 0.03 155);
+  --accent-foreground: oklch(0.4 0.1 155);
+  --ring: oklch(0.53 0.13 155);
+}
+.dark [data-site-theme="emerald"] {
+  --primary: oklch(0.72 0.14 155);
+  --primary-foreground: oklch(0.18 0.03 155);
+  --accent: oklch(0.3 0.05 155);
+  --accent-foreground: oklch(0.86 0.09 155);
+  --ring: oklch(0.72 0.14 155);
+}
 [data-site-theme="rose"] {
   --primary: oklch(0.52 0.14 10);
   --primary-foreground: oklch(0.99 0 0);

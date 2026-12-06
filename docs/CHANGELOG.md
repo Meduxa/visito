@@ -2,6 +2,14 @@
 
 All notable changes per phase. Newest on top.
 
+## App colour: indigo (2026-12-05)
+
+- The app's buttons, menu highlight, icons, focus rings and main chart colour are now the logo's indigo instead of green, in light and dark mode (decision 041).
+- "Paid", "online" and "better than before" stay green. Salon booking pages keep their chosen colour; "emerald" stays green.
+- Front-page app screenshots retaken in indigo.
+- Front page: the "Step 1/2/3" labels are solid white with dark text, so they are readable on every card (accessibility check).
+- Front page: the numbered "how booking works" list uses the logo dot's coral gradient for all three numbers, and all eight feature icons are coral.
+
 ## ID code and address for Flitt (2026-12-05)
 
 - Terms §2 now state the I/E's identification code and legal address (Tbilisi, Sopiko Chiaureli St 9); the privacy policy gives the controller's address. Legal version 2026-12-05.

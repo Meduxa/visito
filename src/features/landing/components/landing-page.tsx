@@ -30,21 +30,15 @@ import { PricingSection } from "./pricing-section";
 import { ToothIcon } from "./tooth-icon";
 
 const FEATURES = [
-  { key: "website", icon: Link2, tint: "violet" },
-  { key: "booking", icon: CalendarDays, tint: "coral" },
-  { key: "sms", icon: MessageCircle, tint: "cyan" },
-  { key: "clients", icon: Users, tint: "plain" },
-  { key: "checkout", icon: Wallet, tint: "violet" },
-  { key: "team", icon: ShieldCheck, tint: "coral" },
-  { key: "dental", icon: ToothIcon, tint: "cyan" },
-  { key: "privacy", icon: Lock, tint: "plain" },
+  { key: "website", icon: Link2 },
+  { key: "booking", icon: CalendarDays },
+  { key: "sms", icon: MessageCircle },
+  { key: "clients", icon: Users },
+  { key: "checkout", icon: Wallet },
+  { key: "team", icon: ShieldCheck },
+  { key: "dental", icon: ToothIcon },
+  { key: "privacy", icon: Lock },
 ] as const;
-const TINTS = {
-  violet: "bg-landing-soft text-landing-primary",
-  coral: "bg-landing-coral-soft text-landing-coral-ink",
-  cyan: "bg-landing-cyan-soft text-landing-cyan-ink",
-  plain: "bg-landing-surface text-landing-ink",
-} as const;
 const FAQ = ["card", "phone", "sms", "data", "switch", "dental"] as const;
 const LOCALES = [
   ["ka", "ქართული"],
@@ -328,12 +322,8 @@ export async function LandingPage({ plans, demoUrl }: { plans: LandingPlan[]; de
                   key={n}
                   className="flex items-start gap-4 rounded-2xl border border-landing-line bg-landing-bg p-5"
                 >
-                  <span
-                    className={cn(
-                      "flex size-9 shrink-0 items-center justify-center rounded-xl font-bold text-white",
-                      n === 3 ? "bg-landing-coral" : "bg-landing-primary",
-                    )}
-                  >
+                  {/* the logo dot's coral; navy digits stay readable (white on coral is under 3:1) */}
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-coral-from to-brand-coral-to font-bold text-landing-ink">
                     {n}
                   </span>
                   <div className="flex flex-col gap-1">
@@ -353,12 +343,12 @@ export async function LandingPage({ plans, demoUrl }: { plans: LandingPlan[]; de
               <p className="max-w-xs text-landing-muted">{t("features.subtitle")}</p>
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {FEATURES.map(({ key, icon: Icon, tint }) => (
+              {FEATURES.map(({ key, icon: Icon }) => (
                 <li
                   key={key}
                   className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
                 >
-                  <span className={cn("flex size-10 items-center justify-center rounded-xl", TINTS[tint])}>
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-landing-coral-soft text-landing-coral">
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <h3 className="font-bold">{t(`features.${key}.title`)}</h3>
@@ -407,7 +397,7 @@ export async function LandingPage({ plans, demoUrl }: { plans: LandingPlan[]; de
                     n === 3 && "bg-landing-header",
                   )}
                 >
-                  <Chip className="absolute top-3 left-3 bg-white/20 text-white">
+                  <Chip className="absolute top-3 left-3 bg-white text-landing-ink">
                     {t("steps.step", { n })}
                   </Chip>
                   {n === 1 && (

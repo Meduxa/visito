@@ -2,6 +2,30 @@
 
 All notable changes per phase. Newest on top.
 
+## Front page: calmer "who it's for" and steps (2026-12-07)
+
+- "Who it's for": the drawn calendar, phone and schedule are replaced by four large key facts per business type (24/7 booking, no double bookings, SMS 24 h · 2 h before, doctor-only notes, EU storage…), on a quiet grey background.
+- The salon / barber / dental tabs are one colour: the chosen one indigo, the others white with a thin border; list ticks are indigo.
+- "Three steps": three identical white cards with an indigo number and a grey line icon, instead of violet, coral and navy tops with badges.
+
+## Front page: header, "who it's for", prices and questions (2026-12-06)
+
+From the designer's brief (decision 042):
+
+- **Header.** Navy and sticky, with bold section links; the link of the section on screen is lit. It gets slimmer with a shadow once the page scrolls. Sign-in, "start free" and a small "KA ▾" language menu. Below 900px there is a short "start" button and a menu button (closes on Escape or a tap outside).
+- **Who it's for.**
+  - Three coloured tabs (salon, barbershop, dental), each with a drawn example: a salon day calendar, a barber's booking phone, a dental room schedule.
+  - On wide screens the tabs take turns every 6 s with a progress line. They pause under the pointer or keyboard, off screen or in a hidden browser tab. They stop once a tab is picked, and never turn with reduced motion or on phones.
+  - Arrow, Home and End keys move between tabs.
+- **Prices.**
+  - All cards look the same. One turns navy and lifts while pointed at or focused (not on phones). The badge reads "Popular".
+  - Premium's "Individual" stays on one line.
+  - A plan added in /admin/plans shows up by itself, and the grid becomes 4 columns at 1200px and wider.
+- **Questions.**
+  - On the left, a small chat that types itself out, with "Ask us a question", which opens Facebook Messenger.
+  - On the right, topic filters (All, Getting started, SMS, Data, Clinics) and answers with coloured icons. One answer is open at a time.
+- **Wording.** "თქვენ" everywhere and no long dashes on the front page in all three languages. Hero title "ჯავშნები 24/7, თქვენი ჩარევის გარეშე", button "დაიწყეთ უფასოდ · 14 დღე".
+
 ## App colour: indigo (2026-12-05)
 
 - The app's buttons, menu highlight, icons, focus rings and main chart colour are now the logo's indigo instead of green, in light and dark mode (decision 041).

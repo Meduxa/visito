@@ -29,6 +29,21 @@
   --color-landing-bg: var(--landing-bg);
   --color-landing-surface: var(--landing-surface);
   --color-landing-line: var(--landing-line);
+  --color-landing-violet-soft: var(--landing-violet-soft);
+  --color-landing-green: var(--landing-green);
+  --color-landing-green-soft: var(--landing-green-soft);
+  --color-landing-green-ink: var(--landing-green-ink);
+  --color-landing-blue: var(--landing-blue);
+  --color-landing-red: var(--landing-red);
+  --color-landing-nav: var(--landing-nav);
+  --color-landing-on-dark-muted: var(--landing-on-dark-muted);
+  --color-landing-coral-light: var(--landing-coral-light);
+  --color-landing-coral-deep: var(--landing-coral-deep);
+  --color-landing-chip-line: var(--landing-chip-line);
+  --color-landing-chip-ink: var(--landing-chip-ink);
+  --color-landing-card-line: var(--landing-card-line);
+  --color-landing-open-line: var(--landing-open-line);
+  --color-landing-divider: var(--landing-divider);
   --color-success-ink: var(--success-ink);
   --color-warning-ink: var(--warning-ink);
   --color-info-ink: var(--info-ink);
@@ -96,6 +111,41 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* front page (designer brief 2026-12-06): kept in @theme so Tailwind emits them with the animate-landing-* classes */
+  --animate-landing-rise: landing-rise 0.35s ease-out both;
+  --animate-landing-dot: landing-dot 1.2s ease-in-out infinite;
+  --animate-landing-progress: landing-progress 6s linear forwards;
+  @keyframes landing-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes landing-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes landing-dot {
+    0%,
+    60%,
+    100% {
+      transform: none;
+      opacity: 0.5;
+    }
+    30% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
 }
 
 :root {
@@ -154,9 +204,9 @@
   --brand-coral-to: #ff5470;
   /* front page (designer redesign 2026-12): always light */
   --landing-primary: #5b2eff;
-  --landing-primary-hover: #3f17d9;
+  --landing-primary-hover: #4a1fe6;
   --landing-coral: #ff6b5b;
-  --landing-coral-soft: #ffe7e3;
+  --landing-coral-soft: #ffece9;
   --landing-coral-ink: #b42d1e;
   --landing-soft: #f1edff;
   --landing-header: #0b1240;
@@ -167,6 +217,22 @@
   --landing-line: #e6e7f0;
   --landing-cyan-soft: #e6f5fd;
   --landing-cyan-ink: #0b6c96;
+  /* designer brief 2026-12-06: header, segments tabs, pricing hover, FAQ */
+  --landing-violet-soft: #efeaff;
+  --landing-green: #0e9f6e;
+  --landing-green-soft: #ddf5ec;
+  --landing-green-ink: #0a6b4b;
+  --landing-blue: #0a84c6;
+  --landing-red: #e2493a;
+  --landing-nav: #d5d8f0;
+  --landing-on-dark-muted: #c9cce6;
+  --landing-coral-light: #ff8a7d;
+  --landing-coral-deep: #2b0a05;
+  --landing-chip-line: #e1e3ee;
+  --landing-chip-ink: #3a4066;
+  --landing-card-line: #e9eaf2;
+  --landing-open-line: #d9d1ff;
+  --landing-divider: #eeeff5;
   --sidebar-foreground: oklch(0.21 0.015 260);
   --sidebar-primary: oklch(0.517 0.277 280);
   --sidebar-primary-foreground: oklch(0.99 0 0);

@@ -19,10 +19,17 @@ test("visitors land on the Georgian landing page; it leads to sign-up and sign-i
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, `no sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
   }
-  await page.getByRole("link", { name: "დაიწყეთ უფასოდ — 14 დღე" }).first().click();
+  await page.getByRole("link", { name: "დაიწყეთ უფასოდ · 14 დღე" }).first().click();
   await expect(page).toHaveURL(/\/ka\/signup$/);
   await page.goto("/ka");
-  await page.getByRole("banner").getByRole("link", { name: "შესვლა" }).click();
+  const banner = page.getByRole("banner");
+  const menu = banner.getByRole("button", { name: "მენიუ" });
+  // below 900px sign-in sits in the menu
+  if (await menu.isVisible()) {
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+  }
+  await banner.getByRole("link", { name: "შესვლა" }).click();
   await expect(page).toHaveURL(/\/ka\/login$/);
   for (const [l, title] of [
     ["en", "Bookings 24/7"],
@@ -40,7 +47,8 @@ test("prices: the period switch gives the discount; choosing a plan opens sign-u
   await expect(starter.getByText("39 ₾", { exact: true })).toBeVisible();
   await pricing.getByText("12 თვე").click();
   await expect(starter.getByText("31 ₾", { exact: true })).toBeVisible();
-  await expect(starter.getByText("დაზოგეთ 20%")).toBeVisible();
+  // the old price, struck through
+  await expect(starter.locator("s")).toHaveText("39 ₾");
   await pricing.getByRole("link", { name: "დაიწყეთ უფასოდ" }).nth(1).click();
   await expect(page).toHaveURL(/\/ka\/signup$/);
 });
@@ -50,7 +58,37 @@ test("hero pictures: calendar and reports by name", async ({ page }) => {
   await expect(page.getByRole("tab", { name: "კალენდარი" })).toHaveAttribute("aria-selected", "true");
   await page.getByRole("tab", { name: "ანგარიშები" }).click();
   await expect(page.getByRole("tab", { name: "ანგარიშები" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", "hero-tab-reports");
+  await expect(page.locator('[role="tabpanel"][aria-labelledby="hero-tab-reports"]')).toBeVisible();
+});
+
+test("who it's for: tabs by click and arrow keys; FAQ filters and one open answer", async ({ page }) => {
+  await page.goto("/ka");
+  const segments = page.locator("#segments");
+  await segments.getByRole("tab", { name: "ბარბერშოპი" }).click();
+  await expect(segments.getByRole("tab", { name: "ბარბერშოპი" })).toHaveAttribute("aria-selected", "true");
+  await expect(segments.getByRole("heading", { name: "ჯავშანი პირდაპირ Instagram-იდან" })).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(segments.getByRole("tab", { name: "სტომატოლოგია" })).toBeFocused();
+  await expect(segments.getByRole("heading", { name: /კაბინეტები, სავარძლები/ })).toBeVisible();
+  await page.keyboard.press("Home");
+  await expect(segments.getByRole("tab", { name: "სილამაზის სალონი" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+
+  const faq = page.locator("#faq");
+  const first = faq.getByRole("button", { name: "საცდელი პერიოდისთვის ბარათი საჭიროა?" });
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await faq.getByRole("button", { name: "კლინიკები" }).click();
+  await expect(faq.getByRole("button", { name: "კლინიკები" })).toHaveAttribute("aria-pressed", "true");
+  await expect(first).toHaveCount(0);
+  const dental = faq.getByRole("button", { name: "სტომატოლოგიური კლინიკისთვის გამოდგება?" });
+  await dental.click();
+  await expect(dental).toHaveAttribute("aria-expanded", "true");
+  await expect(faq.getByRole("link", { name: "დაგვისვით კითხვა" })).toHaveAttribute(
+    "href",
+    /^https:\/\/m\.me\//,
+  );
 });
 
 test("signed-in people skip the landing page", async ({ page }) => {

@@ -2,15 +2,11 @@ import {
   ArrowRight,
   CalendarDays,
   Check,
-  Clock,
   Link2,
+  ListChecks,
   Lock,
   MessageCircle,
-  Plus,
-  Scissors,
   ShieldCheck,
-  Sparkles,
-  User,
   UserPlus,
   Users,
   Wallet,
@@ -18,15 +14,17 @@ import {
 import { getLocale, getTranslations } from "next-intl/server";
 import { BrandLogo } from "@/components/brand-logo";
 import { CompanyFooter } from "@/components/company-footer";
-import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { APP_NAME } from "@/lib/app";
 import { COMPANY } from "@/lib/company";
 import { cn } from "@/lib/utils";
 import type { LandingPlan } from "../queries";
+import { FaqSection } from "./faq-section";
 import { HeroShowcase } from "./hero-showcase";
+import { LandingHeader } from "./landing-header";
 import { PricingSection } from "./pricing-section";
+import { SegmentsTabs } from "./segments-tabs";
 import { ToothIcon } from "./tooth-icon";
 
 const FEATURES = [
@@ -39,7 +37,11 @@ const FEATURES = [
   { key: "dental", icon: ToothIcon },
   { key: "privacy", icon: Lock },
 ] as const;
-const FAQ = ["card", "phone", "sms", "data", "switch", "dental"] as const;
+const STEPS = [
+  { n: 1, icon: UserPlus },
+  { n: 2, icon: ListChecks },
+  { n: 3, icon: Link2 },
+] as const;
 const LOCALES = [
   ["ka", "ქართული"],
   ["en", "English"],
@@ -107,96 +109,9 @@ export async function LandingPage({ plans, demoUrl }: { plans: LandingPlan[]; de
     </Button>
   );
 
-  const segments = [
-    {
-      key: "salon",
-      icon: Sparkles,
-      art: (
-        <div className="flex max-w-60 flex-wrap gap-2">
-          {["10:00", "11:30", "12:00", "14:30"].map((time, i) => (
-            <Chip key={time} className={i % 3 === 0 ? "bg-white text-landing-ink" : "bg-white/20 text-white"}>
-              {i % 3 === 0 && <Dot />}
-              {time}
-            </Chip>
-          ))}
-        </div>
-      ),
-    },
-    {
-      key: "barber",
-      icon: Scissors,
-      art: (
-        <div className="flex items-center gap-2">
-          <Chip className="bg-white/20 text-white">{t("segments.barber.bio")}</Chip>
-          <ArrowRight className="size-4 text-white" aria-hidden />
-          <Chip className="bg-white text-landing-ink">
-            <Dot />
-            {t("segments.barber.booked")} · 18:30
-          </Chip>
-        </div>
-      ),
-    },
-    {
-      key: "dental",
-      icon: ToothIcon,
-      art: (
-        <div className="flex w-full max-w-64 flex-col gap-2">
-          {[1, 2].map((n) => (
-            <div key={n} className="flex items-center gap-2">
-              <Chip className="w-24 bg-white/20 text-white">{t("segments.chair", { n })}</Chip>
-              <span
-                className={cn(
-                  "flex h-6 flex-1 items-center gap-1.5 rounded-md px-2 text-xs font-semibold",
-                  n === 1 ? "bg-white text-landing-ink" : "bg-white/30",
-                )}
-              >
-                {n === 1 && (
-                  <>
-                    <Dot />
-                    09:00–10:30
-                  </>
-                )}
-              </span>
-            </div>
-          ))}
-        </div>
-      ),
-    },
-  ] as const;
-
   return (
     <div className="flex flex-1 flex-col overflow-x-clip bg-landing-bg text-landing-ink">
-      {/* "dark" gives the language menu and the sign-in button their light-on-dark look */}
-      <header className="dark sticky top-0 z-30 bg-landing-header text-foreground">
-        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
-          <Link href="/" className={cn("mr-auto shrink-0 rounded-lg", focusRing)}>
-            {/* narrow phones: just the mark, so the bar never pushes the page wider */}
-            <BrandLogo variant="mark" className="h-8 sm:hidden" />
-            <BrandLogo className="hidden h-8 sm:block" />
-          </Link>
-          <nav aria-label={t("navLabel")} className="mr-4 hidden items-center gap-1 lg:flex">
-            {(["features", "segments", "pricing", "faq"] as const).map((id) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-semibold text-white/85 hover:text-white",
-                  focusRing,
-                )}
-              >
-                {t(`nav.${id}`)}
-              </a>
-            ))}
-          </nav>
-          <LanguageSwitcher />
-          <Button variant="ghost" asChild className="h-10 font-semibold text-white">
-            <Link href="/login">{t("signIn")}</Link>
-          </Button>
-          <Button asChild className={cn(primaryButton, "hidden h-10 sm:inline-flex")}>
-            <Link href="/signup">{t("ctaShort")}</Link>
-          </Button>
-        </div>
-      </header>
+      <LandingHeader />
 
       <main>
         {/* hero: the real calendar and reports take turns on the right */}
@@ -249,43 +164,16 @@ export async function LandingPage({ plans, demoUrl }: { plans: LandingPlan[]; de
           aria-labelledby="segments-title"
           className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-24"
         >
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <SectionHead id="segments-title" kicker={t("segments.kicker")} title={t("segments.title")} />
-            <p className="max-w-xs text-landing-muted">{t("segments.text")}</p>
+          <div className="mx-auto max-w-2xl">
+            <SectionHead
+              center
+              id="segments-title"
+              kicker={t("segments.kicker")}
+              title={t("segments.title")}
+              text={t("segments.text")}
+            />
           </div>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {segments.map(({ key, icon: Icon, art }) => (
-              <li
-                key={key}
-                className="overflow-hidden rounded-3xl border border-landing-line bg-white shadow-sm transition-shadow hover:shadow-lg"
-              >
-                <div
-                  aria-hidden
-                  className="relative flex h-36 flex-col justify-between overflow-hidden bg-linear-to-br from-brand-indigo to-brand-cyan p-4"
-                >
-                  <span className="absolute -right-6 -bottom-10 size-32 rounded-full bg-white/10" />
-                  <span className="flex items-start justify-between">
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-white text-landing-primary">
-                      <Icon className="size-5" />
-                    </span>
-                    <Dot className="size-3" />
-                  </span>
-                  <span className="relative">{art}</span>
-                </div>
-                <div className="flex flex-col gap-3 p-6">
-                  <h3 className="text-xl font-bold">{t(`segments.${key}.title`)}</h3>
-                  <p className="text-sm text-landing-muted">{t(`segments.${key}.text`)}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {(["a", "b"] as const).map((tag) => (
-                      <Chip key={tag} className="bg-landing-soft text-landing-primary">
-                        {t(`segments.${key}.tags.${tag}`)}
-                      </Chip>
-                    ))}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <SegmentsTabs />
         </section>
 
         <section id="how" className="scroll-mt-20 border-y border-landing-line bg-white">
@@ -382,88 +270,18 @@ export async function LandingPage({ plans, demoUrl }: { plans: LandingPlan[]; de
 
         <section className="mx-auto max-w-6xl px-4 pb-24">
           <SectionHead center kicker={t("steps.kicker")} title={t("steps.title")} />
+          {/* three identical white cards: an indigo number, one grey line icon (Levan, 2026-12-07) */}
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {([1, 2, 3] as const).map((n) => (
-              <li
-                key={n}
-                className="relative flex flex-col rounded-3xl border border-landing-line bg-white shadow-sm"
-              >
-                <div
-                  aria-hidden
-                  className={cn(
-                    "relative flex h-32 items-center justify-center overflow-hidden rounded-t-3xl",
-                    n === 1 && "bg-landing-primary",
-                    n === 2 && "bg-landing-coral",
-                    n === 3 && "bg-landing-header",
-                  )}
-                >
-                  <Chip className="absolute top-3 left-3 bg-white text-landing-ink">
-                    {t("steps.step", { n })}
-                  </Chip>
-                  {n === 1 && (
-                    <>
-                      <span className="flex size-14 items-center justify-center rounded-full bg-white text-landing-primary shadow-lg">
-                        <UserPlus className="size-6" />
-                      </span>
-                      <Chip className="absolute right-3 bottom-3 bg-white text-landing-ink">
-                        <Clock className="size-3.5" />
-                        {t("steps.minutes")}
-                      </Chip>
-                    </>
-                  )}
-                  {n === 2 && (
-                    <>
-                      <span className="flex -space-x-2">
-                        {[
-                          "bg-white text-landing-coral-ink",
-                          "bg-landing-ink text-white",
-                          "bg-landing-soft text-landing-primary",
-                        ].map((c) => (
-                          <span
-                            key={c}
-                            className={cn(
-                              "flex size-11 items-center justify-center rounded-full ring-2 ring-landing-coral",
-                              c,
-                            )}
-                          >
-                            <User className="size-5" />
-                          </span>
-                        ))}
-                        <span className="flex size-11 items-center justify-center rounded-full border-2 border-dashed border-landing-ink bg-white text-landing-ink">
-                          <Plus className="size-5" />
-                        </span>
-                      </span>
-                      <Chip className="absolute right-3 bottom-3 bg-white text-landing-ink">
-                        {t("steps.excel")}
-                      </Chip>
-                    </>
-                  )}
-                  {n === 3 && (
-                    <>
-                      <span className="flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm text-landing-ink shadow-lg">
-                        <Link2 className="size-4 text-landing-primary" />
-                        <b>{t("page.address")}</b>
-                        <span className="-ml-2 text-landing-muted">.visito.ge</span>
-                      </span>
-                      <span className="absolute right-3 bottom-3 flex gap-1.5">
-                        <Chip className="bg-landing-coral text-landing-ink">Instagram</Chip>
-                        <Chip className="bg-white text-landing-ink">QR</Chip>
-                      </span>
-                    </>
-                  )}
-                </div>
-                <div className="flex flex-col gap-2 p-6">
-                  <h3 className="text-lg font-bold">{t(`steps.${n}.title`)}</h3>
-                  <p className="text-sm text-landing-muted">{t(`steps.${n}.text`)}</p>
-                </div>
-                {n < 3 && (
-                  <span
-                    aria-hidden
-                    className="absolute top-32 -right-5 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-landing-line bg-white text-landing-primary shadow md:flex"
-                  >
-                    <ArrowRight className="size-4" />
+            {STEPS.map(({ n, icon: Icon }) => (
+              <li key={n} className="flex flex-col gap-4 rounded-3xl border border-landing-line bg-white p-7">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold text-landing-primary tabular-nums">
+                    {String(n).padStart(2, "0")}
                   </span>
-                )}
+                  <Icon className="size-6 text-landing-muted" aria-hidden />
+                </div>
+                <h3 className="text-lg font-bold">{t(`steps.${n}.title`)}</h3>
+                <p className="text-sm text-landing-muted">{t(`steps.${n}.text`)}</p>
               </li>
             ))}
           </ol>
@@ -489,59 +307,7 @@ export async function LandingPage({ plans, demoUrl }: { plans: LandingPlan[]; de
           </div>
         </section>
 
-        <section
-          id="faq"
-          className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-4 py-24 lg:grid-cols-[2fr_3fr]"
-        >
-          <div className="flex flex-col gap-6">
-            <SectionHead kicker={t("faq.kicker")} title={t("faq.title")} text={t("faq.subtitle")} />
-            {contactEmail && (
-              <div className="relative overflow-hidden rounded-3xl bg-landing-header p-6 text-white">
-                <span
-                  aria-hidden
-                  className="absolute -top-10 -right-10 size-28 rounded-full bg-landing-coral"
-                />
-                <h3 className="relative text-lg font-bold">{t("faq.more.title")}</h3>
-                <p className="relative mt-1 text-sm text-white/75">{t("faq.more.text")}</p>
-                <Button
-                  asChild
-                  className="relative mt-4 h-10 rounded-xl bg-white font-semibold text-landing-ink hover:bg-white/90"
-                >
-                  <a href={`mailto:${contactEmail}`}>
-                    {t("faq.more.cta")}
-                    <ArrowRight aria-hidden />
-                  </a>
-                </Button>
-              </div>
-            )}
-          </div>
-          <div className="flex flex-col gap-3">
-            {FAQ.map((k, i) => (
-              <details
-                key={k}
-                className="group rounded-2xl border border-landing-line bg-white open:border-landing-primary/30 open:bg-landing-soft"
-              >
-                <summary
-                  className={cn(
-                    "flex min-h-14 cursor-pointer list-none items-center gap-4 rounded-2xl px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden",
-                    focusRing,
-                  )}
-                >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-landing-surface text-sm font-bold text-landing-muted group-open:bg-landing-primary group-open:text-white">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="flex-1">{t(`faq.${k}.q`)}</span>
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-landing-soft text-landing-primary transition-transform group-open:rotate-180 group-open:bg-white">
-                    <ArrowRight className="size-4 rotate-90" aria-hidden />
-                  </span>
-                </summary>
-                <p className="px-4 pb-4 pl-[4.25rem] text-sm leading-relaxed text-landing-muted">
-                  {t(`faq.${k}.a`)}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection messenger={COMPANY.messenger || null} email={contactEmail || null} />
 
         <section className="mx-auto max-w-6xl px-4 pb-24">
           <div className="relative overflow-hidden rounded-3xl bg-landing-primary px-6 py-14 text-center text-white">

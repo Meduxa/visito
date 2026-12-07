@@ -2402,7 +2402,7 @@
   },
   "landing": {
     "meta": {
-      "title": "Visito — online booking for salons and clinics in Georgia",
+      "title": "Visito · online booking for salons and clinics in Georgia",
       "description": "Your own booking website, a calendar for the whole team, SMS reminders, client base and reports. In Georgian, English and Russian. 14 days free."
     },
     "navLabel": "Page sections",
@@ -2413,12 +2413,12 @@
       "segments": "Who it's for"
     },
     "signIn": "Sign in",
-    "cta": "Start free — 14 days",
+    "cta": "Start free · 14 days",
     "ctaShort": "Start free",
     "demo": "See a salon's page",
     "hero": {
       "kicker": "Made in Georgia, in Georgian",
-      "title": "Bookings 24/7 — without you lifting a finger",
+      "title": "Bookings 24/7, without you lifting a finger",
       "subtitle": "Online booking, SMS reminders and one shared calendar for beauty salons, barbershops and dental clinics.",
       "noCard": "No card needed",
       "how": "How it works",
@@ -2436,15 +2436,15 @@
       "reports": "Visito reports: money received, visits, no-shows and payment methods"
     },
     "features": {
-      "title": "Everything running a business needs — in one place",
+      "title": "Everything running a business needs, in one place",
       "subtitle": "One system for bookings, clients, the team and the income.",
       "website": {
         "title": "Your own booking page",
-        "text": "Your own address name.visito.ge — for your Instagram bio and QR code."
+        "text": "Your own address name.visito.ge for your Instagram bio and QR code."
       },
       "booking": {
         "title": "Online booking 24/7",
-        "text": "Service, specialist and time — with no double bookings."
+        "text": "Service, specialist and time, with no double bookings."
       },
       "sms": {
         "title": "Automatic SMS",
@@ -2478,7 +2478,7 @@
       "noCompetitors": "No competitors shown",
       "export": "Export your data any time",
       "kicker": "Data protection",
-      "delete": "Full deletion — on request"
+      "delete": "Full deletion on request"
     },
     "steps": {
       "1": {
@@ -2491,13 +2491,10 @@
       },
       "3": {
         "title": "Share the link",
-        "text": "In your Instagram bio or as a QR code — and the bookings come in on their own."
+        "text": "In your Instagram bio or as a QR code, and the bookings come in on their own."
       },
       "kicker": "Getting started",
-      "title": "Three steps to your first online booking",
-      "step": "Step {n}",
-      "minutes": "2 minutes",
-      "excel": "Excel import"
+      "title": "Three steps to your first online booking"
     },
     "pricing": {
       "title": "Clear prices, no extra costs",
@@ -2506,11 +2503,10 @@
       "staffUnlimited": "Any number of specialists",
       "sms": "{count} SMS per month",
       "trialTitle": "14 days free, everything included",
-      "soon": "Prices will be announced soon. Start your free trial now — we'll tell you before anything changes.",
+      "soon": "Prices will be announced soon. Start your free trial now. We'll tell you before anything changes.",
       "periodLabel": "Choose a period and get a discount",
       "months": "{count, plural, one {# month} other {# months}}",
-      "popular": "Most popular",
-      "save": "Save {percent}%",
+      "popular": "Popular",
       "total": "{total} for {months} months",
       "staffExactly": "{count, plural, one {# specialist} other {# specialists}}",
       "staffRange": "{from}–{to} specialists",
@@ -2568,12 +2564,23 @@
       },
       "kicker": "FAQ",
       "title": "Frequently asked questions",
-      "subtitle": "Short answers to what salons and clinics ask us most often.",
-      "more": {
-        "title": "Didn't find your answer?",
-        "text": "Write to us — we're happy to help.",
-        "cta": "Write to us"
-      }
+      "filtersLabel": "Question topic",
+      "filters": {
+        "all": "All",
+        "start": "Getting started",
+        "sms": "SMS",
+        "data": "Data",
+        "clinics": "Clinics"
+      },
+      "chat": {
+        "q1": "Does it work on a phone?",
+        "a1": "Yes! It goes on your home screen like an app.",
+        "q2": "Do I need a card for the trial?",
+        "a2": "No, 14 days free, no card needed."
+      },
+      "ask": "Ask us a question",
+      "askNoteChat": "You'll get the answer in chat",
+      "askNoteEmail": "You'll get the answer by email"
     },
     "final": {
       "title": "Let your clients book online today",
@@ -2581,53 +2588,115 @@
     },
     "segments": {
       "kicker": "Who it's for",
-      "title": "One system — shaped to your kind of business",
-      "text": "Salon, barbershop or clinic — each gets its own tools.",
-      "chair": "Chair {n}",
+      "title": "Choose your business",
+      "text": "Visito speaks each trade's language: a calendar for salons, Instagram for barbershops, rooms for clinics.",
+      "tabsLabel": "Business type",
+      "cta": "Start free",
       "salon": {
-        "title": "Beauty salons",
-        "text": "Several specialists, one calendar. Everyone sees their own day; the management sees everything.",
-        "tags": {
-          "a": "Shared calendar",
-          "b": "Team access"
+        "tab": "Beauty salon",
+        "title": "The whole team in one calendar",
+        "text": "Each specialist sees their own day, while the manager sees the full picture and the free hours.",
+        "list": {
+          "a": "Shared calendar for every specialist",
+          "b": "Team access and roles",
+          "c": "Online booking 24/7",
+          "d": "SMS reminders to clients"
+        },
+        "facts": {
+          "a": {
+            "value": "24/7",
+            "label": "online booking, without you lifting a finger"
+          },
+          "b": {
+            "value": "1",
+            "label": "shared calendar for the whole team"
+          },
+          "c": {
+            "value": "0",
+            "label": "double bookings: the system won't allow them"
+          },
+          "d": {
+            "value": "24 h · 2 h",
+            "label": "SMS reminders before the visit"
+          }
         }
       },
       "barber": {
-        "title": "Barbershops",
-        "text": "Quick booking from Instagram and fewer no-shows — everyone gets an SMS reminder.",
-        "tags": {
-          "a": "Link in bio",
-          "b": "SMS reminder"
+        "tab": "Barbershop",
+        "title": "Bookings straight from Instagram",
+        "text": "Clients pick a time from the link in your bio, and SMS reminders cut no-shows.",
+        "list": {
+          "a": "Your own link name.visito.ge",
+          "b": "Online booking 24/7",
+          "c": "SMS confirmation and reminder",
+          "d": "Reschedule or cancel by link"
         },
-        "bio": "Instagram bio",
-        "booked": "Booked"
+        "facts": {
+          "a": {
+            "value": "1 link",
+            "label": "for your Instagram bio and QR code"
+          },
+          "b": {
+            "value": "24/7",
+            "label": "clients pick the time themselves"
+          },
+          "c": {
+            "value": "0 calls",
+            "label": "no more phone calls to book"
+          },
+          "d": {
+            "value": "24 h · 2 h",
+            "label": "SMS reminders before the visit"
+          }
+        }
       },
       "dental": {
-        "title": "Dental clinics",
-        "text": "Chairs and rooms, long appointments and treatment notes only the doctor can see.",
-        "tags": {
-          "a": "Chair management",
-          "b": "Private notes"
+        "tab": "Dental clinic",
+        "title": "Rooms, chairs and doctors in one schedule",
+        "text": "Long visits are visible at a glance, and treatment notes are open to the doctor only.",
+        "list": {
+          "a": "Chairs and rooms",
+          "b": "Long visits",
+          "c": "Private treatment notes",
+          "d": "SMS reminders to patients"
+        },
+        "facts": {
+          "a": {
+            "value": "0",
+            "label": "double bookings of a chair or room"
+          },
+          "b": {
+            "value": "Doctor only",
+            "label": "sees treatment notes"
+          },
+          "c": {
+            "value": "EU",
+            "label": "data is stored in the European Union"
+          },
+          "d": {
+            "value": "24 h · 2 h",
+            "label": "SMS reminders to patients"
+          }
         }
       }
     },
     "page": {
       "kicker": "Your booking page",
-      "title": "One link — in your Instagram bio, on a QR code, everywhere",
-      "text": "Your own page at your own address — yoursalon.visito.ge. Clients choose the service, the specialist and the time themselves — double bookings can't happen.",
+      "title": "One link: in your Instagram bio, on a QR code, everywhere",
+      "text": "Your own page at your own address, yoursalon.visito.ge. Clients choose the service, the specialist and the time themselves. Double bookings can't happen.",
       "address": "yoursalon",
       "example": "See an example",
       "steps": {
         "1": {
           "title": "Clients book 24/7",
-          "text": "Service, specialist, free time — in a few taps, without a phone call."
+          "text": "Service, specialist, free time: a few taps, no phone call."
         },
         "2": {
           "title": "SMS confirmation and reminder",
-          "text": "Sent automatically — you don't have to send anything."
+          "text": "Sent automatically. You don't have to send anything."
         },
         "3": {
-          "title": "Reschedule or cancel — by link",
+          "title": "Reschedule or cancel by link",
           "text": "Clients change the visit themselves and the calendar updates at once."
         }
       }
@@ -2637,7 +2706,9 @@
       "contact": "Contact",
       "legal": "Legal",
       "languages": "Language"
-    }
+    },
+    "ctaMobile": "Start",
+    "menu": "Menu"
   },
   "notifications": {
     "title": "Notifications",

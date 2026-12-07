@@ -3,26 +3,43 @@
 import { Check } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { discountedMonthly, PERIODS } from "../pricing";
 import type { LandingPlan } from "../queries";
 
-// Plan cards (prices from /admin/plans) with a prepaid-period switch. The most
-// popular plan is the navy card; every plan button leads to the free sign-up.
+// Plan cards (prices from /admin/plans) with a prepaid-period switch, then Premium.
+// Designer brief 2026-12-06: all cards look the same; one turns navy and lifts only
+// while pointed at (devices with a mouse) or while it has keyboard focus. A new plan
+// added in /admin/plans appears here by itself and the grid grows to four columns.
 const focusRing = "focus-visible:ring-3 focus-visible:ring-landing-primary/50 focus-visible:outline-none";
 
-function Feature({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
+// the card's look, normal → pointed at / focused (Tailwind's hover only fires with a real pointer)
+const card =
+  "group flex h-full min-w-0 flex-col rounded-3xl border border-landing-line bg-white px-6.5 py-7 transition-[background-color,color,transform,box-shadow] duration-250 hover:-translate-y-2 hover:border-transparent hover:bg-landing-header hover:text-white hover:shadow-[0_30px_60px_-28px_rgb(11_18_64/0.65)] has-focus-visible:-translate-y-2 has-focus-visible:border-transparent has-focus-visible:bg-landing-header has-focus-visible:text-white has-focus-visible:shadow-[0_30px_60px_-28px_rgb(11_18_64/0.65)] motion-reduce:hover:translate-y-0 motion-reduce:has-focus-visible:translate-y-0";
+const soft =
+  "text-landing-muted transition-colors group-hover:text-landing-on-dark-muted group-has-focus-visible:text-landing-on-dark-muted";
+const button = cn(
+  "mt-auto inline-flex h-13 w-full items-center justify-center rounded-xl border-[1.5px] border-landing-ink bg-white text-base font-bold text-landing-ink transition-colors group-hover:border-landing-primary group-hover:bg-landing-primary group-hover:text-white group-has-focus-visible:border-landing-primary group-has-focus-visible:bg-landing-primary group-has-focus-visible:text-white",
+  focusRing,
+);
+
+function Feature({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-2.5">
       <Check
-        className={cn("mt-0.5 size-4 shrink-0", dark ? "text-landing-coral" : "text-landing-primary")}
+        className="mt-0.5 size-4 shrink-0 text-landing-primary transition-colors group-hover:text-landing-coral-light group-has-focus-visible:text-landing-coral-light"
         aria-hidden
       />
       <span>{children}</span>
     </li>
+  );
+}
+
+function Divider() {
+  return (
+    <hr className="my-6 border-landing-divider transition-colors group-hover:border-white/12 group-has-focus-visible:border-white/12" />
   );
 }
 
@@ -39,10 +56,7 @@ export function PricingSection({
   const period = PERIODS.find((p) => p.months === months) ?? PERIODS[0];
   const money = (minor: number) => formatMoney(minor, `${locale}-GE`);
   const popular = plans.length > 1 ? plans[1].code : null;
-  const outline = cn(
-    "h-12 w-full rounded-xl border-landing-ink bg-white text-base font-semibold text-landing-ink hover:bg-landing-surface",
-    focusRing,
-  );
+  const cards = plans.length + 1;
 
   return (
     <div className="flex flex-col gap-10">
@@ -52,7 +66,7 @@ export function PricingSection({
           {PERIODS.map((p) => (
             <label
               key={p.months}
-              className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-landing-muted transition-colors has-checked:bg-white has-checked:text-landing-ink has-checked:shadow-sm has-focus-visible:ring-3 has-focus-visible:ring-landing-primary/50"
+              className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-landing-muted transition-colors has-checked:bg-white has-checked:text-landing-ink has-checked:shadow-sm has-focus-visible:ring-3 has-focus-visible:ring-landing-primary/50"
             >
               <input
                 type="radio"
@@ -73,11 +87,15 @@ export function PricingSection({
         </div>
       </fieldset>
 
-      <ul className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul
+        className={cn(
+          "grid grid-cols-1 items-stretch gap-4.5 min-[700px]:grid-cols-2",
+          cards >= 4 ? "min-[1200px]:grid-cols-4" : "min-[1200px]:grid-cols-3",
+        )}
+      >
         {plans.map((p, i) => {
           const monthly = discountedMonthly(p.priceMinor, period.discount);
           const from = i === 0 ? 1 : (plans[i - 1].maxStaff ?? 0) + 1;
-          const dark = p.code === popular;
           const staff =
             p.maxStaff === null
               ? t("staffUnlimited")
@@ -92,95 +110,68 @@ export function PricingSection({
                 : t("forTeam", { from, to: p.maxStaff });
           return (
             <li key={p.code}>
-              <div
-                className={cn(
-                  "flex h-full min-w-0 flex-col gap-5 rounded-3xl border p-6 sm:p-7",
-                  dark
-                    ? "border-landing-header bg-landing-header text-white shadow-2xl shadow-landing-ink/30"
-                    : "border-landing-line bg-white",
-                )}
-              >
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-xl font-bold">{p.name}</h3>
-                    {dark && (
-                      <span className="rounded-full bg-landing-coral px-3 py-1 text-xs font-bold whitespace-nowrap text-landing-ink">
-                        {t("popular")}
-                      </span>
-                    )}
-                  </div>
-                  <p className={cn("text-sm", dark ? "text-white/75" : "text-landing-muted")}>{forWhom}</p>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <p>
-                    <span className="text-5xl font-bold tabular-nums">{money(monthly)}</span>{" "}
-                    <span className={cn("text-sm", dark ? "text-white/75" : "text-landing-muted")}>
-                      {t("perMonth")}
+              <div className={card}>
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-[21px] font-bold">{p.name}</h3>
+                  {p.code === popular && (
+                    <span className="rounded-full bg-landing-coral-soft px-2.5 py-1 text-xs font-bold whitespace-nowrap text-landing-coral-ink transition-colors group-hover:bg-landing-coral group-hover:text-landing-coral-deep group-has-focus-visible:bg-landing-coral group-has-focus-visible:text-landing-coral-deep">
+                      {t("popular")}
                     </span>
-                  </p>
-                  {period.discount > 0 ? (
-                    <p className="flex flex-wrap items-center gap-2 text-sm">
-                      <s className={dark ? "text-white/60" : "text-landing-muted"}>{money(p.priceMinor)}</s>
-                      <span className="rounded-full bg-landing-coral-soft px-2 py-0.5 text-xs font-bold text-landing-coral-ink">
-                        {t("save", { percent: period.discount })}
-                      </span>
-                      <span className={dark ? "text-white/75" : "text-landing-muted"}>
-                        {t("total", { total: money(monthly * period.months), months: period.months })}
-                      </span>
-                    </p>
-                  ) : (
-                    <p className={cn("text-sm", dark ? "text-white/75" : "text-landing-muted")}>
-                      {t("billedMonthly")}
-                    </p>
                   )}
                 </div>
-                <ul className="flex flex-1 flex-col gap-2.5 text-sm">
-                  <Feature dark={dark}>{staff}</Feature>
-                  {p.smsPerMonth > 0 && <Feature dark={dark}>{t("sms", { count: p.smsPerMonth })}</Feature>}
-                  {i === 0 && <Feature dark={dark}>{t("features.website")}</Feature>}
-                  {i > 0 && <Feature dark={dark}>{t("features.marketingSms")}</Feature>}
-                  {p.payroll && <Feature dark={dark}>{t("features.payroll")}</Feature>}
+                <p className={cn("mt-1 min-h-[42px] text-sm", soft)}>{forWhom}</p>
+                <p className="mt-4">
+                  <span className="text-[44px] leading-none font-bold tabular-nums">{money(monthly)}</span>{" "}
+                  <span className={cn("text-[15px]", soft)}>{t("perMonth")}</span>
+                </p>
+                {period.discount > 0 ? (
+                  <p className={cn("mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]", soft)}>
+                    <s>{money(p.priceMinor)}</s>
+                    <span>
+                      {t("total", { total: money(monthly * period.months), months: period.months })}
+                    </span>
+                  </p>
+                ) : (
+                  <p className={cn("mt-2 text-[13px]", soft)}>{t("billedMonthly")}</p>
+                )}
+                <Divider />
+                <ul className="mb-7 flex flex-col gap-2.5 text-[15px]">
+                  <Feature>{staff}</Feature>
+                  {p.smsPerMonth > 0 && <Feature>{t("sms", { count: p.smsPerMonth })}</Feature>}
+                  {i === 0 && <Feature>{t("features.website")}</Feature>}
+                  {i > 0 && <Feature>{t("features.marketingSms")}</Feature>}
+                  {p.payroll && <Feature>{t("features.payroll")}</Feature>}
                 </ul>
-                <Button
-                  asChild
-                  variant={dark ? "default" : "outline"}
-                  className={
-                    dark
-                      ? cn(
-                          "h-12 w-full rounded-xl bg-landing-primary text-base font-semibold text-white hover:bg-landing-primary-hover",
-                          focusRing,
-                        )
-                      : outline
-                  }
-                >
-                  <Link href="/signup">{t("choose")}</Link>
-                </Button>
+                <Link href="/signup" className={button}>
+                  {t("choose")}
+                </Link>
               </div>
             </li>
           );
         })}
-        <li className="md:col-span-2 lg:col-span-1">
-          <div className="flex h-full min-w-0 flex-col gap-5 rounded-3xl border border-landing-line bg-white p-6 sm:p-7">
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-bold">{t("premium.name")}</h3>
-              <p className="text-sm text-landing-muted">{t("premium.for")}</p>
-            </div>
-            <div className="flex flex-col gap-1">
-              <p className="text-2xl font-bold break-words sm:text-3xl">{t("premium.price")}</p>
-              <p className="text-sm text-landing-muted">{t("premium.priceNote")}</p>
-            </div>
-            <ul className="flex flex-1 flex-col gap-2.5 text-sm">
+        <li>
+          <div className={card}>
+            <h3 className="text-[21px] font-bold">{t("premium.name")}</h3>
+            <p className={cn("mt-1 min-h-[42px] text-sm", soft)}>{t("premium.for")}</p>
+            <p className="mt-4 flex min-h-11 items-end text-[23px] leading-tight font-bold whitespace-nowrap">
+              {t("premium.price")}
+            </p>
+            <p className={cn("mt-2 text-[13px]", soft)}>{t("premium.priceNote")}</p>
+            <Divider />
+            <ul className="mb-7 flex flex-col gap-2.5 text-[15px]">
               {(["staff", "sms", "onboarding", "support"] as const).map((k) => (
                 <Feature key={k}>{t(`premium.features.${k}`)}</Feature>
               ))}
             </ul>
-            <Button asChild variant="outline" className={outline}>
-              {contactEmail ? (
-                <a href={`mailto:${contactEmail}`}>{t("contact")}</a>
-              ) : (
-                <Link href="/signup">{t("choose")}</Link>
-              )}
-            </Button>
+            {contactEmail ? (
+              <a href={`mailto:${contactEmail}`} className={button}>
+                {t("contact")}
+              </a>
+            ) : (
+              <Link href="/signup" className={button}>
+                {t("choose")}
+              </Link>
+            )}
           </div>
         </li>
       </ul>

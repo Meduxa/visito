@@ -9,6 +9,8 @@ export const COMPANY: {
   address: Localized;
   phone: string;
   email: string;
+  /** Facebook Messenger chat for the front page "ask us" button (designer brief 2026-12-06) */
+  messenger: string;
 } = {
   legalName: { ka: "ი/მ ლევან მედოშვილი", en: "I/E Levan Medoshvili", ru: "ИП Леван Медошвили" },
   address: {
@@ -18,6 +20,7 @@ export const COMPANY: {
   },
   phone: "+995 591 31 43 16",
   email: "info@visito.ge",
+  messenger: "https://m.me/61596938326125",
 };
 
 const pick = (v: Localized, locale: string) =>

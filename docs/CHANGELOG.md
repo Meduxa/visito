@@ -2,6 +2,10 @@
 
 All notable changes per phase. Newest on top.
 
+## Flitt: first automatic charge one month after payment (2026-12-07)
+
+- A monthly subscription now tells Flitt the date of the first automatic charge: one month after the first payment (Tbilisi date; 31 January → 28/29 February). Before, Flitt's default was "time of payment approval", and its docs don't say whether that could charge a second time on day one. Checked on Flitt's test shop: the page shows the start date a month ahead.
+
 ## Front page: calmer "who it's for" and steps (2026-12-07)
 
 - "Who it's for": the drawn calendar, phone and schedule are replaced by four large key facts per business type (24/7 booking, no double bookings, SMS 24 h · 2 h before, doctor-only notes, EU storage…), on a quiet grey background.

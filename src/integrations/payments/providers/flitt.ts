@@ -1,4 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { addMonths } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 import type { CheckoutInput, PaymentEvent, PaymentProvider, PaymentStatus } from "../types";
 
 // Flitt (TBC Group) hosted checkout — decision 031. Rules taken from Flitt's docs
@@ -38,6 +40,15 @@ export function flittSignature(params: Record<string, unknown>, secret: string):
 
 /** Protocol 2.0 signature over the base64 data. */
 export const flittSignatureV2 = (data: string, secret: string) => sha1(`${secret}|${data}`);
+
+/**
+ * The day of the first automatic charge: one month after today (Tbilisi date).
+ * Sent as recurring_data.start_time because Flitt's default ("time of payment
+ * approval") could otherwise charge a second time on the day of the first payment;
+ * Flitt's docs don't say. 31 January → 28/29 February (date-fns clamps).
+ */
+export const firstRecurringDate = (now: Date = new Date()) =>
+  formatInTimeZone(addMonths(now, 1), "Asia/Tbilisi", "yyyy-MM-dd");
 
 const STATUSES: PaymentStatus[] = ["created", "processing", "approved", "declined", "expired", "reversed"];
 
@@ -130,6 +141,7 @@ export function flittProvider(
             amount: input.amountMinor,
             every: 1,
             period: "month",
+            start_time: firstRecurringDate(), // the first payment covers this month
             quantity: 120, // up to 10 years; the owner can stop it any time
             state: "shown_readonly",
             readonly: "y",

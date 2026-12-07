@@ -2,6 +2,50 @@
 
 All notable changes per phase. Newest on top.
 
+## Front page: calmer "who it's for" and steps (2026-12-07)
+
+- "Who it's for": the drawn calendar, phone and schedule are replaced by four large key facts per business type (24/7 booking, no double bookings, SMS 24 h · 2 h before, doctor-only notes, EU storage…), on a quiet grey background.
+- The salon / barber / dental tabs are one colour: the chosen one indigo, the others white with a thin border; list ticks are indigo.
+- "Three steps": three identical white cards with an indigo number and a grey line icon, instead of violet, coral and navy tops with badges.
+
+## Front page: header, "who it's for", prices and questions (2026-12-06)
+
+From the designer's brief (decision 042):
+
+- **Header.** Navy and sticky, with bold section links; the link of the section on screen is lit. It gets slimmer with a shadow once the page scrolls. Sign-in, "start free" and a small "KA ▾" language menu. Below 900px there is a short "start" button and a menu button (closes on Escape or a tap outside).
+- **Who it's for.**
+  - Three coloured tabs (salon, barbershop, dental), each with a drawn example: a salon day calendar, a barber's booking phone, a dental room schedule.
+  - On wide screens the tabs take turns every 6 s with a progress line. They pause under the pointer or keyboard, off screen or in a hidden browser tab. They stop once a tab is picked, and never turn with reduced motion or on phones.
+  - Arrow, Home and End keys move between tabs.
+- **Prices.**
+  - All cards look the same. One turns navy and lifts while pointed at or focused (not on phones). The badge reads "Popular".
+  - Premium's "Individual" stays on one line.
+  - A plan added in /admin/plans shows up by itself, and the grid becomes 4 columns at 1200px and wider.
+- **Questions.**
+  - On the left, a small chat that types itself out, with "Ask us a question", which opens Facebook Messenger.
+  - On the right, topic filters (All, Getting started, SMS, Data, Clinics) and answers with coloured icons. One answer is open at a time.
+- **Wording.** "თქვენ" everywhere and no long dashes on the front page in all three languages. Hero title "ჯავშნები 24/7, თქვენი ჩარევის გარეშე", button "დაიწყეთ უფასოდ · 14 დღე".
+
+## App colour: indigo (2026-12-05)
+
+- The app's buttons, menu highlight, icons, focus rings and main chart colour are now the logo's indigo instead of green, in light and dark mode (decision 041).
+- "Paid", "online" and "better than before" stay green. Salon booking pages keep their chosen colour; "emerald" stays green.
+- Front-page app screenshots retaken in indigo.
+- Front page: the "Step 1/2/3" labels are solid white with dark text, so they are readable on every card (accessibility check).
+- Front page: the numbered "how booking works" list uses the logo dot's coral gradient for all three numbers, and all eight feature icons are coral.
+
+## ID code and address for Flitt (2026-12-05)
+
+- Terms §2 now state the I/E's identification code and legal address (Tbilisi, Sopiko Chiaureli St 9); the privacy policy gives the controller's address. Legal version 2026-12-05.
+- The footer (front page and legal pages) shows the address next to the name, in each language. The ID code stays only in the terms.
+
+## Company details for card payments (2026-12-04)
+
+- For Flitt: the front page footer and the legal pages show who runs Visito — I/E Levan Medoshvili, info@visito.ge, +995 591 31 43 16 (`src/lib/company.ts`). The ID code and address are not published yet.
+- Terms, privacy policy and payment rules name the I/E and add the phone; legal version 2026-12-04.
+- The front page's "write to us" card and the Premium "contact us" button now work (email link).
+- Subscription: the "stop autopay" confirmation button says "Turn off" instead of "Delete". Tested a real Flitt test-mode payment with Visito's own test merchant: payment approved, plan activated, autopay stop cancels the schedule at Flitt.
+
 ## New front page (2026-12-04)
 
 - visito.ge rebuilt from the designer's redesign: navy header, "who it's for" cards (salons, barbershops, dental clinics), the booking page and its three steps, features, data protection, three steps to start, prices, numbered questions, a violet closing banner and a navy footer. All texts in Georgian, English and Russian.

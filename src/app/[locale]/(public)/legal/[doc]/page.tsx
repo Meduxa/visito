@@ -11,7 +11,7 @@ import { fullDate } from "@/lib/date-format";
 // messages/*.json → legal; Russian shows the English text with a note for now.
 const DOCS = ["terms", "privacy", "dpa", "payments"] as const;
 type Doc = (typeof DOCS)[number];
-const VERSION = "2026-11-14";
+const VERSION = "2026-12-05";
 
 export function generateStaticParams() {
   return DOCS.map((doc) => ({ doc }));

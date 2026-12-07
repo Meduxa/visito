@@ -1,6 +1,6 @@
 // Decisions 028–031: ready services, time-off requests, reviews, card billing.
-// Needs the seeded dev project and .env.local with Flitt's PUBLIC test merchant
-// (PAYMENTS_PROVIDER=flitt, 1549901 / test). No real money moves.
+// Needs the seeded dev project and .env.local with PAYMENTS_PROVIDER=flitt and a Flitt
+// merchant in TEST mode (Visito's own, or Flitt's public 1549901 / test). No real money moves.
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { config } from "dotenv";
@@ -193,9 +193,12 @@ test("subscription: owner opens Flitt's card page; a signed Flitt notice activat
       .order("created_at", { ascending: false })
       .limit(1)
       .single();
+    // signed like Flitt would: with the merchant and key the app itself uses (.env.local)
+    const merchant = Number(process.env.FLITT_MERCHANT_ID || 1549901);
+    const secret = process.env.FLITT_SECRET_KEY || "test";
     const notice: Record<string, string | number> = {
       order_id: pay!.id,
-      merchant_id: 1549901,
+      merchant_id: merchant,
       amount: String(pay!.amount_minor),
       currency: "GEL",
       order_status: "approved",
@@ -207,7 +210,7 @@ test("subscription: owner opens Flitt's card page; a signed Flitt notice activat
       .sort()
       .map((k) => String(notice[k]));
     notice.signature = createHash("sha1")
-      .update(["test", ...values].join("|"))
+      .update([secret, ...values].join("|"))
       .digest("hex");
     expect(
       (await page.request.post("/api/webhooks/flitt", { data: { ...notice, amount: "1" } })).status(),

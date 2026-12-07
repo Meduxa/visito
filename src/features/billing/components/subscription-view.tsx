@@ -86,6 +86,7 @@ export function SubscriptionView({ data, returned }: { data: BillingPage; return
         {data.autopay && (
           <ConfirmDialog
             description={t("stopConfirm")}
+            confirmLabel={t("stopConfirmButton")}
             onConfirm={() =>
               start(async () => {
                 const r = await stopAutopay();

@@ -12,6 +12,7 @@ Short screen videos (30–90 s) that show how to do **one task** in Visito, with
    ```
    The video lands in `videos-out/` (ignored by git). Every click shows a visible cursor and a ring.
 3. **Voice** — read the voice lines (phone or USB mic, quiet room), one file per line: `1.m4a`, `2.m4a` … in one folder. Then `npm.cmd run videos:mix -- 01 <folder>` lays them over the video, fast-forwards the page loads and writes `videos-out/01-overview.voice.webm`. (Video 01 has a draft voice from Microsoft's Georgian neural voice „Eka“.)
+   - **Text only, no voice:** `npm.cmd run videos:mix -- 01 --silent` (silent video + `01-overview.ka.srt`), then `npm.cmd run videos:burn -- 01` → `videos-out/01-overview.ka.mp4` with the Georgian subtitles drawn on the picture (MP4, opens in CapCut). Add `--mp4` to `videos:mix` for an MP4 instead of WebM.
 4. **Edit** — Clipchamp (built into Windows 11): put the screen video and voice together, trim pauses, add the end card.
 5. **Subtitles** — `NN-topic.ka.srt` (and en/ru later), uploaded to YouTube with the video.
 6. **Publish** — YouTube, "unlisted" or public; embed with `youtube-nocookie.com`. Add the link to the script file.

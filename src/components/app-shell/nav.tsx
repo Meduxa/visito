@@ -5,6 +5,7 @@ import {
   CalendarClock,
   CalendarDays,
   ChartColumn,
+  CirclePlay,
   LayoutDashboard,
   Menu,
   Scissors,
@@ -58,6 +59,8 @@ function groups(type: BusinessType, canManage: boolean, hasProfile: boolean, see
         canManage
           ? { href: "/settings", key: "settings", icon: Settings }
           : { href: "/settings/team", key: "team", icon: UsersRound },
+        // video tutorials for everyone (decision 044)
+        { href: "/tutorials", key: "tutorials", icon: CirclePlay },
       ],
     },
   ] as const;
@@ -155,9 +158,16 @@ export function BottomNav({
     { href: "/services", key: "services", icon: type === "dental" ? Stethoscope : Scissors },
     { href: "/more", key: "more", icon: Menu },
   ] as const;
-  const moreActive = ["/more", "/staff", "/reviews", "/settings", "/cash", "/reports", "/payroll"].some((p) =>
-    isActive(p),
-  );
+  const moreActive = [
+    "/more",
+    "/staff",
+    "/reviews",
+    "/settings",
+    "/cash",
+    "/reports",
+    "/payroll",
+    "/tutorials",
+  ].some((p) => isActive(p));
 
   return (
     <nav
@@ -219,6 +229,7 @@ export function MoreNavList({
     canManage
       ? { href: "/settings", key: "settings", icon: Settings }
       : { href: "/settings/team", key: "team", icon: UsersRound },
+    { href: "/tutorials", key: "tutorials", icon: CirclePlay },
   ] as const;
   return (
     <ul className="flex flex-col divide-y rounded-xl border bg-card">

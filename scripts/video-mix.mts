@@ -11,8 +11,11 @@ import http from "node:http";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 
-const [num, voiceDir] = process.argv.slice(2);
-if (!num || !voiceDir) throw new Error("usage: node scripts/video-mix.mts 01 <voice folder | --silent>");
+// --mp4: H.264/AAC MP4 recorded in Microsoft Edge (for CapCut and other editors) instead of WebM
+const mp4 = process.argv.includes("--mp4");
+const [num, voiceDir] = process.argv.slice(2).filter((a) => a !== "--mp4");
+if (!num || !voiceDir)
+  throw new Error("usage: node scripts/video-mix.mts 01 <voice folder | --silent> [--mp4]");
 const silent = voiceDir === "--silent";
 const out = path.join(process.cwd(), "videos-out");
 const base = fs
@@ -49,12 +52,15 @@ const server = http.createServer((req, res) => {
 await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
 const port = (server.address() as { port: number }).port;
 
-const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+const browser = await chromium.launch({
+  channel: mp4 ? "msedge" : undefined,
+  args: ["--autoplay-policy=no-user-gesture-required"],
+});
 const page = await browser.newPage();
 page.on("console", (m) => console.log("  page:", m.text()));
 await page.goto(`http://127.0.0.1:${port}/none`).catch(() => {});
 const { b64, ms, cues } = await page.evaluate(
-  async ({ segments, starts, count }) => {
+  async ({ segments, starts, count, MIME }) => {
     const video = document.createElement("video");
     video.muted = true;
     video.preload = "auto";
@@ -85,7 +91,7 @@ const { b64, ms, cues } = await page.evaluate(
       quiet.start();
     }
     const rec = new MediaRecorder(new MediaStream([vtrack, dest.stream.getAudioTracks()[0]]), {
-      mimeType: "video/webm;codecs=vp9,opus",
+      mimeType: MIME,
       videoBitsPerSecond: 4_000_000,
     });
     const chunks: Blob[] = [];
@@ -137,12 +143,18 @@ const { b64, ms, cues } = await page.evaluate(
     for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
     return { b64: btoa(s), ms: performance.now() - began, cues };
   },
-  { segments, starts, count: voices.length },
+  {
+    segments,
+    starts,
+    count: voices.length,
+    MIME: mp4 ? "video/mp4;codecs=avc1.640028,mp4a.40.2" : "video/webm;codecs=vp9,opus",
+  },
 );
 await browser.close();
 server.close();
-const target = path.join(out, `${name}.${silent ? "silent" : "voice"}.webm`);
-fs.writeFileSync(target, withDuration(Buffer.from(b64, "base64"), ms));
+const target = path.join(out, `${name}.${silent ? "silent" : "voice"}.${mp4 ? "mp4" : "webm"}`);
+const file = Buffer.from(b64, "base64");
+fs.writeFileSync(target, mp4 ? file : withDuration(file, ms));
 console.log(`saved ${target}`);
 
 // MediaRecorder leaves the WebM duration out, so players can't show a timeline or seek.

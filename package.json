@@ -23,7 +23,8 @@
     "test:e2e:dev": "playwright test",
     "landing:shots": "node scripts/landing-shots.mts",
     "videos": "playwright test --config playwright.videos.config.ts",
-    "videos:mix": "node scripts/video-mix.mts"
+    "videos:mix": "node scripts/video-mix.mts",
+    "videos:burn": "node scripts/video-burn.mts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

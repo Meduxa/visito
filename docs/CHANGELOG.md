@@ -2,6 +2,14 @@
 
 All notable changes per phase. Newest on top.
 
+## Video tutorials in the app (2026-12-09)
+
+- New menu item **„ვიდეო გაკვეთილები“** / "Video tutorials" (sidebar, and "More" on phones) for every role: cards for the published episodes; a card opens the video in a dialog. Until an episode is published the page says „ვიდეოები მალე დაემატება“.
+- Videos are YouTube "unlisted" and play through `youtube-nocookie.com` only after a click; nothing loads from YouTube before that (decision 044). The security header now allows that one player.
+- The calendar shows „ვიდეო: როგორ მუშაობს“ once the calendar episode is published.
+- To publish an episode: put its YouTube id and length in `src/features/tutorials/episodes.ts`.
+- `scripts/video-burn.mts` also takes your own recording: `npm.cmd run videos:burn -- "<video.mp4>" <subtitles.srt>`.
+
 ## Payments page: delivery and wallets, for Flitt's go-live (2026-12-08)
 
 - „გადახდები და დაბრუნება“ has a new section **3. Delivery of the service**: Visito is online, nothing is shipped, the plan switches on right after a successful payment, and payments are shown in Settings → Subscription. Later sections are renumbered 4–10.

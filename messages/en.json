@@ -64,7 +64,8 @@
     "payroll": "Payroll",
     "collapse": "Fold the menu",
     "expand": "Unfold the menu",
-    "waitingBadge": "waiting for a decision"
+    "waitingBadge": "waiting for a decision",
+    "tutorials": "Video tutorials"
   },
   "auth": {
     "email": "Email",
@@ -2903,6 +2904,57 @@
       "purpose": "Purpose",
       "channel": "Channel",
       "granted": "Agreed"
+    }
+  },
+  "tutorials": {
+    "title": "Video tutorials",
+    "subtitle": "Short videos on how to do things in Visito, one or two minutes each.",
+    "georgianOnly": "The videos are in Georgian, with subtitles.",
+    "emptyTitle": "Videos are coming soon",
+    "emptyBody": "We are making a short video for each screen. They will appear here as soon as they are ready.",
+    "episode": "#{n}",
+    "watch": "Video: how it works",
+    "episodes": {
+      "overview": {
+        "title": "Visito in one minute",
+        "description": "What Visito does and how it helps you every day."
+      },
+      "signup": {
+        "title": "Signing up and creating your business",
+        "description": "Creating an account and your business's first settings."
+      },
+      "services": {
+        "title": "Services and prices",
+        "description": "Adding a service with its price, length and category."
+      },
+      "team": {
+        "title": "Team and working hours",
+        "description": "Adding specialists and their schedules."
+      },
+      "onlineBooking": {
+        "title": "Online booking",
+        "description": "Turning on your booking page and sharing the link."
+      },
+      "calendar": {
+        "title": "Calendar",
+        "description": "Viewing bookings, making a new one and finding free time."
+      },
+      "cash": {
+        "title": "Cash register",
+        "description": "Taking payment for a visit and the day's takings."
+      },
+      "clients": {
+        "title": "Clients",
+        "description": "The client card, history and consents."
+      },
+      "sms": {
+        "title": "SMS",
+        "description": "Reminders and SMS messages to clients."
+      },
+      "dental": {
+        "title": "Dental clinic",
+        "description": "Visito for a dental clinic."
+      }
     }
   }
 }

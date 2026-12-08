@@ -2,6 +2,13 @@
 
 All notable changes per phase. Newest on top.
 
+## Payments page: delivery and wallets, for Flitt's go-live (2026-12-08)
+
+- „გადახდები და დაბრუნება“ has a new section **3. Delivery of the service**: Visito is online, nothing is shipped, the plan switches on right after a successful payment, and payments are shown in Settings → Subscription. Later sections are renumbered 4–10.
+- „როგორ იხდით“ now also names Google Pay and Apple Pay (on Flitt's page).
+- Terms §9 has a short line on delivery.
+- Legal texts are version 2026-12-08 (ka/en, and ru with the English text).
+
 ## SMS Off from TNET (2026-12-08)
 
 - When a client replies "OFF" to a promotional SMS, TNET reports it to `https://visito.ge/api/webhooks/sms/tnet/opt-out` (signed like the delivery reports). Visito then records SMS marketing consent "no" with source "SMS-ით უარი (OFF)" and writes it to the actions log, the same as the unsubscribe link (decision 043).

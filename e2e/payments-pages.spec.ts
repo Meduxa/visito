@@ -12,12 +12,15 @@ test("payments and refunds page, linked with the card marks from the main page",
   await expect(
     page.getByRole("heading", { name: "გადახდა, ავტომატური განახლება და თანხის დაბრუნება", level: 1 }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "4. ავტომატური გადახდის გამორთვა" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "6. თანხის დაბრუნება" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "3. მომსახურების მიწოდება" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "5. ავტომატური გადახდის გამორთვა" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "7. თანხის დაბრუნება" })).toBeVisible();
+  await expect(page.getByText("Google Pay-ით ან Apple Pay-ით", { exact: false })).toBeVisible();
   await expect(page.getByTestId("company-footer")).toBeVisible();
 
   await page.goto("/en/legal/payments");
-  await expect(page.getByRole("heading", { name: "6. Refunds" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "3. Delivery of the service" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "7. Refunds" })).toBeVisible();
 });
 
 test("all four legal documents open; Russian shows the English text with a note", async ({ page }) => {
@@ -30,7 +33,7 @@ test("all four legal documents open; Russian shows the English text with a note"
     await page.goto(path);
     await expect(page.getByRole("heading", { name: title, level: 1 })).toBeVisible();
     await expect(
-      page.getByText("ვერსია: 2026-12-05").or(page.getByText("Version: 2026-12-05")),
+      page.getByText("ვერსია: 2026-12-08").or(page.getByText("Version: 2026-12-08")),
     ).toBeVisible();
   }
   await page.goto("/ru/legal/terms");

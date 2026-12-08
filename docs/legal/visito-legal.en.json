@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-05",
+  "version": "2026-12-08",
   "terms": {
     "title": "Terms of Service",
     "sections": [
@@ -37,7 +37,7 @@
       },
       {
         "h": "9. Plans, trial and payment",
-        "p": "- New businesses start with a free trial of 14 days. Nothing is charged during the trial.\n- Plans, their monthly prices and their limits (number of specialists, branches, included SMS and features) are shown on visito.ge and in Settings → Subscription before you pay.\n- Prices are in Georgian lari (GEL) and include VAT where it applies.\n- Plans are paid monthly in advance, by card through our payment provider or by bank transfer against an invoice. Card payments renew automatically every month until you turn automatic payment off.\n- Automatic renewal, cancellation, failed payments and refunds are described in the Payments and Refunds policy.\n- We announce price changes at least 30 days in advance.\n- If a payment is overdue or an account is suspended, Visito may limit the account to viewing and exporting data until the payment is made."
+        "p": "- New businesses start with a free trial of 14 days. Nothing is charged during the trial.\n- Plans, their monthly prices and their limits (number of specialists, branches, included SMS and features) are shown on visito.ge and in Settings → Subscription before you pay.\n- Prices are in Georgian lari (GEL) and include VAT where it applies.\n- Plans are paid monthly in advance, by card through our payment provider or by bank transfer against an invoice. Card payments renew automatically every month until you turn automatic payment off.\n- Visito is an online service: the plan is switched on for your account as soon as the payment succeeds; nothing is shipped.\n- Automatic renewal, cancellation, failed payments and refunds are described in the Payments and Refunds policy.\n- We announce price changes at least 30 days in advance.\n- If a payment is overdue or an account is suspended, Visito may limit the account to viewing and exporting data until the payment is made."
       },
       {
         "h": "10. Support and access by the Visito team",
@@ -216,34 +216,38 @@
       },
       {
         "h": "2. How you pay",
-        "p": "You can pay by Visa or Mastercard on the secure payment page of Flitt (TBC Group), or by bank transfer against an invoice. Visito never sees or stores your full card number or CVV code; we keep only the masked number (for example •••• 1234) for your payment history."
+        "p": "You can pay by Visa or Mastercard card, Google Pay or Apple Pay on the secure payment page of Flitt (TBC Group), or by bank transfer against an invoice. Visito never sees or stores your full card number or CVV code; we keep only the masked number (for example •••• 1234) for your payment history."
       },
       {
-        "h": "3. Automatic monthly payment",
+        "h": "3. Delivery of the service",
+        "p": "Visito is an online service: nothing physical is shipped and there is no delivery fee. As soon as the payment succeeds, the chosen plan is switched on automatically for your account on visito.ge and in the app, and runs for the paid month. The confirmation and every payment are shown in Settings → Subscription → Payments. If the plan does not switch on after payment, write to info@visito.ge and we will fix it straight away."
+      },
+      {
+        "h": "4. Automatic monthly payment",
         "p": "When you buy a plan by card, you agree by ticking a box that the same amount is charged to the same card every month, on the day your paid month ends, until you turn automatic payment off. Your agreement is recorded with the date, the plan and the amount. Every payment appears in Settings → Subscription → Payments."
       },
       {
-        "h": "4. Turning automatic payment off",
+        "h": "5. Turning automatic payment off",
         "p": "The business owner can turn automatic payment off at any time in Settings → Subscription. No further charges are made; the plan keeps working until the end of the month already paid. Your data stays, and you can export it at any time."
       },
       {
-        "h": "5. If a payment fails",
+        "h": "6. If a payment fails",
         "p": "If a monthly charge does not go through, the plan keeps working for 3 more days. After that the account shows \"Payment due\"; your data is kept, and you can pay again in Settings → Subscription."
       },
       {
-        "h": "6. Refunds",
+        "h": "7. Refunds",
         "p": "A month already started is not refunded, except when you were charged twice, charged by mistake, or Visito could not be used through our fault. Write to us within 14 days of the charge. Approved refunds go back to the same card; banks usually show them within 5–10 working days. Your statutory rights under Georgian law are not affected."
       },
       {
-        "h": "7. Price changes",
+        "h": "8. Price changes",
         "p": "We announce a price change at least 30 days in advance. If you do not agree, you can turn automatic payment off before the new price applies."
       },
       {
-        "h": "8. Disputed charges",
+        "h": "9. Disputed charges",
         "p": "If you do not recognise a charge, please write to us before contacting your bank; we will check it and, where it was our mistake, refund it quickly."
       },
       {
-        "h": "9. Contact",
+        "h": "10. Contact",
         "p": "Questions about payments: info@visito.ge, +995 591 31 43 16. Please include the business name and the date of the payment."
       }
     ]

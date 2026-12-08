@@ -814,7 +814,8 @@
         "booking_page": "on booking page",
         "import": "imported",
         "unsubscribe": "unsubscribed",
-        "client_request": "on request"
+        "client_request": "on request",
+        "sms_off": "replied OFF by SMS"
       }
     },
     "rights": {

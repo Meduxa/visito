@@ -3621,6 +3621,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      sms_off: { Args: { p_phone: string; p_sender?: string }; Returns: number }
       sms_topup: {
         Args: { p_note?: string; p_segments: number; p_tenant: string }
         Returns: undefined

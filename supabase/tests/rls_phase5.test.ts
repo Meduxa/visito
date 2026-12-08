@@ -257,4 +257,58 @@ describe("reminders and unsubscribe", () => {
     expect(data!.at(-1)).toEqual({ granted: false, source: "unsubscribe" });
     expect(data!.filter((c) => c.source === "unsubscribe")).toHaveLength(1);
   });
+
+  it("SMS Off (decision 043): server only; a shared sender opts the phone out everywhere, a business sender only there", async () => {
+    // signed-in users and visitors cannot call it
+    expect((await anon().rpc("sms_off", { p_phone: B.phone })).error).not.toBeNull();
+
+    const latest = async (client: string) =>
+      (
+        await server()
+          .from("client_consents")
+          .select("granted, source")
+          .eq("client_id", client)
+          .eq("channel", "sms")
+          .order("at", { ascending: false })
+          .limit(1)
+      ).data?.[0] ?? null;
+
+    // B's sender title is approved: "OFF" to that title touches only B's client
+    const title = `B${randomBytes(3).toString("hex")}`;
+    // a new name always starts as "pending"; the server then approves it
+    await server().from("tenant_settings").update({ sms_sender_name: title }).eq("tenant_id", B.t.id);
+    await server().from("tenant_settings").update({ sms_sender_status: "approved" }).eq("tenant_id", B.t.id);
+    const other = (
+      await server()
+        .from("clients")
+        .insert({ tenant_id: A.t.id, first_name: "Same phone", phone_e164: B.phone })
+        .select("id")
+        .single()
+    ).data!.id;
+    for (const c of [B.client, other])
+      await server()
+        .from("client_consents")
+        .insert({
+          tenant_id: c === other ? A.t.id : B.t.id,
+          client_id: c,
+          channel: "sms",
+          granted: true,
+          source: "admin",
+        });
+
+    expect((await server().rpc("sms_off", { p_phone: B.phone, p_sender: title.toLowerCase() })).data).toBe(1);
+    expect(await latest(B.client)).toEqual({ granted: false, source: "sms_off" });
+    expect(await latest(other)).toEqual({ granted: true, source: "admin" });
+
+    // the shared sender (no business has it) → every business with that phone; repeats change nothing
+    expect((await server().rpc("sms_off", { p_phone: B.phone, p_sender: "Visito" })).data).toBe(1);
+    expect(await latest(other)).toEqual({ granted: false, source: "sms_off" });
+    expect((await server().rpc("sms_off", { p_phone: B.phone })).data).toBe(0);
+    const { data: audit } = await server()
+      .from("audit_log")
+      .select("action")
+      .eq("tenant_id", B.t.id)
+      .eq("entity_id", B.client);
+    expect(audit!.map((a) => a.action)).toContain("consent.unsubscribed");
+  });
 });

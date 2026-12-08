@@ -21,7 +21,9 @@
     "jobs": "node --env-file=.env.local scripts/jobs.mts",
     "platform-admin": "node --env-file=.env.local scripts/platform-admin.mts",
     "test:e2e:dev": "playwright test",
-    "landing:shots": "node scripts/landing-shots.mts"
+    "landing:shots": "node scripts/landing-shots.mts",
+    "videos": "playwright test --config playwright.videos.config.ts",
+    "videos:mix": "node scripts/video-mix.mts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

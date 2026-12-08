@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { flittProvider, flittSignature, flittSignatureV2, verifyFlitt } from "./flitt";
+import { firstRecurringDate, flittProvider, flittSignature, flittSignatureV2, verifyFlitt } from "./flitt";
 
 // Flitt's own public test merchant (docs.flitt.com/api/testing): 1549901 / "test".
 const cfg = { merchantId: "1549901", secretKey: "test" };
@@ -46,6 +46,17 @@ describe("Flitt signature", () => {
   });
 });
 
+describe("first automatic charge date", () => {
+  it("is one month later, as a Tbilisi date", () => {
+    expect(firstRecurringDate(new Date("2026-12-07T10:00:00Z"))).toBe("2027-01-07");
+    // 22:00 UTC on 31 December is already 1 January in Tbilisi (UTC+4)
+    expect(firstRecurringDate(new Date("2026-12-31T22:00:00Z"))).toBe("2027-02-01");
+  });
+  it("a month-end day falls on the last day of a shorter month", () => {
+    expect(firstRecurringDate(new Date("2027-01-31T08:00:00Z"))).toBe("2027-02-28");
+  });
+});
+
 describe("Flitt checkout", () => {
   it("one-time payment: protocol 1.0, signed, returns the hosted page", async () => {
     const api = fakeFlitt({
@@ -88,8 +99,10 @@ describe("Flitt checkout", () => {
       order_id: "o1",
       amount: 8900,
       subscription: "Y",
-      recurring_data: { amount: 8900, every: 1, period: "month" },
+      recurring_data: { amount: 8900, every: 1, period: "month", start_time: firstRecurringDate() },
     });
+    // never the same day as the first payment (that one already covers the month)
+    expect(sent.recurring_data.start_time).not.toBe(new Date().toISOString().slice(0, 10));
     expect(sent.lang).toBeUndefined(); // Georgian is Flitt's default page
   });
 

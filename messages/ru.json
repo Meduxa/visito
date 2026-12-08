@@ -814,7 +814,8 @@
         "booking_page": "на странице записи",
         "import": "импорт",
         "unsubscribe": "отписался",
-        "client_request": "по просьбе"
+        "client_request": "по просьбе",
+        "sms_off": "отказ по SMS (OFF)"
       }
     },
     "rights": {

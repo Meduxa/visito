@@ -23,3 +23,6 @@ npm-debug.log*
 
 # Excel/Word lock files while a document is open
 ~$*
+
+# tutorial video recordings (docs/videos)
+videos-out/

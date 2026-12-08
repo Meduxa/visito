@@ -2,6 +2,22 @@
 
 All notable changes per phase. Newest on top.
 
+## SMS Off from TNET (2026-12-08)
+
+- When a client replies "OFF" to a promotional SMS, TNET reports it to `https://visito.ge/api/webhooks/sms/tnet/opt-out` (signed like the delivery reports). Visito then records SMS marketing consent "no" with source "SMS-ით უარი (OFF)" and writes it to the actions log, the same as the unsubscribe link (decision 043).
+- If the SMS went out under the business's own sender title, only that business changes. Under the shared title (Visito), every business with that phone number changes.
+- TNET's exact report format is not known yet: the phone number is read from the usual field names, and a report without one is logged by field names only (no phone numbers).
+- New migration `20261208090000_sms_off.sql`.
+
+## Tutorial videos: scripts and screen recorder (2026-12-08)
+
+- `docs/videos/`: process, script template and scripts for videos 01 (Visito in one minute), 02 (sign-up) and 03 (services and prices).
+- `npm.cmd run videos -- 03` records a script on the demo data with Playwright (1280×720, visible cursor and click rings, human-speed typing) into `videos-out/` (not in git). It is separate from the e2e tests. The video-03 recorder deletes its test service afterwards.
+
+## Flitt: first automatic charge one month after payment (2026-12-07)
+
+- A monthly subscription now tells Flitt the date of the first automatic charge: one month after the first payment (Tbilisi date; 31 January → 28/29 February). Before, Flitt's default was "time of payment approval", and its docs don't say whether that could charge a second time on day one. Checked on Flitt's test shop: the page shows the start date a month ahead.
+
 ## Front page: calmer "who it's for" and steps (2026-12-07)
 
 - "Who it's for": the drawn calendar, phone and schedule are replaced by four large key facts per business type (24/7 booking, no double bookings, SMS 24 h · 2 h before, doctor-only notes, EU storage…), on a quiet grey background.

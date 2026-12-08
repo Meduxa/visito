@@ -814,7 +814,8 @@
         "booking_page": "ჯავშნის გვერდზე",
         "import": "იმპორტით",
         "unsubscribe": "გამოწერა გააუქმა",
-        "client_request": "მოთხოვნით"
+        "client_request": "მოთხოვნით",
+        "sms_off": "SMS-ით უარი (OFF)"
       }
     },
     "rights": {

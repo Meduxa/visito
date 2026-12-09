@@ -2,6 +2,19 @@
 
 All notable changes per phase. Newest on top.
 
+## Sales video 01 (2026-12-09)
+
+- Old video drafts and scripts removed; new script `docs/videos/01-visito.md` (18 steps): the app (calendar, booking panel, new booking, staff, services, clients, SMS, cash register, reports, payroll), then the booking page as a client (team, service, specialist, free time, SMS confirmation, reviews) and the front page.
+- Recorder `e2e/videos/01-visito.video.ts`: each step lasts as long as its subtitle needs to be read; nothing is saved (the booking form is filled but not sent). The booking page is filmed at midday so it shows „ღიაა“.
+- Background music: `npm.cmd run videos:music -- <seconds>` composes an original track in code (`scripts/video-music.mts`); `videos:hq -- 01 --music` mixes it in and fades it out at the end.
+- Demo salon: past completed visits now have payments (data only, demo salon), for realistic cash/report figures.
+
+## Sharper tutorial recordings (2026-12-09)
+
+- The video recorder now captures the app at 1920×1080 (same layout as 1280×720, drawn at 1.5×) as near-lossless frames, straight from the browser, instead of Playwright's soft built-in recorder.
+- `npm.cmd run videos:hq -- NN` builds the MP4 in one pass (H.264, 16 Mbit/s): steps at normal speed, page loads fast-forwarded, Georgian subtitles on the picture (`--clean` for none) and a matching `.ka.srt`.
+- Video 01 re-recorded this way: `videos-out/01-overview.hq.mp4`.
+
 ## Video tutorials in the app (2026-12-09)
 
 - New menu item **„ვიდეო გაკვეთილები“** / "Video tutorials" (sidebar, and "More" on phones) for every role: cards for the published episodes; a card opens the video in a dialog. Until an episode is published the page says „ვიდეოები მალე დაემატება“.

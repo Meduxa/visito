@@ -24,7 +24,9 @@
     "landing:shots": "node scripts/landing-shots.mts",
     "videos": "playwright test --config playwright.videos.config.ts",
     "videos:mix": "node scripts/video-mix.mts",
-    "videos:burn": "node scripts/video-burn.mts"
+    "videos:burn": "node scripts/video-burn.mts",
+    "videos:hq": "node scripts/video-hq.mts",
+    "videos:music": "node scripts/video-music.mts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

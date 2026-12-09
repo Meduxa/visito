@@ -1,11 +1,25 @@
 // Helpers for tutorial recordings: a visible cursor that glides to each target,
 // a ring on every click, human-speed typing and pauses for the voice-over.
+import fs from "node:fs";
 import path from "node:path";
-import type { Browser, BrowserContext, Locator, Page } from "@playwright/test";
+import {
+  chromium,
+  type Browser,
+  type BrowserContext,
+  type CDPSession,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 
 const SIZE = { width: 1280, height: 720 };
 const BASE = "http://localhost:3000";
 export const OUT_DIR = path.join(process.cwd(), "videos-out");
+// Sharp mode (default): the page is drawn at 1.5× pixels (same layout as 1280×720, rendered
+// 1920×1080 — by a browser started at that scale; emulating it per page gives 1280×720 frames) and every repaint is saved as a near-lossless JPEG with its time, straight from
+// the browser (CDP screencast). scripts/video-hq.mts turns the frames into one MP4.
+// VIDEO_WEBM=1 falls back to Playwright's own (softer) WebM recorder.
+const SHARP = process.env.VIDEO_WEBM !== "1";
+const SCALE = 1.5;
 
 // Runs in the page before any app script: draws the cursor, hides dev-only overlays.
 const CURSOR_SCRIPT = `
@@ -66,16 +80,47 @@ export async function switchAccount(browser: Browser, ctx: BrowserContext, email
 export async function recordingContext(browser: Browser, email: string) {
   const { login, state } = await signIn(browser, email);
 
-  const ctx = await browser.newContext({
+  const host = SHARP
+    ? await chromium.launch({
+        args: [`--force-device-scale-factor=${SCALE}`, `--window-size=${SIZE.width},${SIZE.height}`],
+      })
+    : browser;
+  const ctx = await host.newContext({
     baseURL: BASE,
-    viewport: SIZE,
     locale: "ka-GE",
     timezoneId: "Asia/Tbilisi",
     storageState: state,
-    recordVideo: { dir: path.join(OUT_DIR, ".raw"), size: SIZE },
+    ...(SHARP
+      ? { viewport: null }
+      : { viewport: SIZE, recordVideo: { dir: path.join(OUT_DIR, ".raw"), size: SIZE } }),
   });
   await ctx.addInitScript(CURSOR_SCRIPT);
+  if (SHARP) ctx.on("page", (p) => void startFrames(ctx, p));
   return { ctx, login };
+}
+
+type Capture = { cdp: CDPSession; dir: string; frames: { f: string; t: number }[] };
+const captures = new WeakMap<Page, Capture>();
+
+async function startFrames(ctx: BrowserContext, page: Page) {
+  const dir = path.join(OUT_DIR, ".frames", `tmp-${process.pid}-${Date.now()}`);
+  fs.mkdirSync(dir, { recursive: true });
+  const cdp = await ctx.newCDPSession(page);
+  const cap: Capture = { cdp, dir, frames: [] };
+  captures.set(page, cap);
+  cdp.on("Page.screencastFrame", ({ data, metadata, sessionId }) => {
+    const f = `${String(cap.frames.length).padStart(5, "0")}.jpg`;
+    fs.writeFileSync(path.join(dir, f), Buffer.from(data, "base64"));
+    // metadata.timestamp: seconds since epoch when the frame was drawn
+    cap.frames.push({ f, t: metadata.timestamp ? metadata.timestamp * 1000 : Date.now() });
+    void cdp.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
+  });
+  await cdp.send("Page.startScreencast", {
+    format: "jpeg",
+    quality: 95,
+    maxWidth: SIZE.width * SCALE,
+    maxHeight: SIZE.height * SCALE,
+  });
 }
 
 let last = { x: 640, y: 360 };
@@ -108,8 +153,20 @@ export async function type(page: Page, target: Locator, text: string, after = 40
   await pause(page, after);
 }
 
-/** Saves the context's video as videos-out/<name>.webm. Closes the context. */
+/** Saves the recording: sharp frames in videos-out/.frames/<name>/ (then `npm.cmd run videos:hq -- NN`),
+ * or the WebM as videos-out/<name>.webm. Closes the context. */
 export async function saveVideo(ctx: BrowserContext, page: Page, name: string) {
+  const cap = captures.get(page);
+  if (cap) {
+    await cap.cdp.send("Page.stopScreencast").catch(() => {});
+    await ctx.close();
+    await ctx.browser()?.close();
+    const target = path.join(OUT_DIR, ".frames", name);
+    fs.rmSync(target, { recursive: true, force: true });
+    fs.renameSync(cap.dir, target);
+    fs.writeFileSync(path.join(target, "frames.json"), JSON.stringify(cap.frames));
+    return;
+  }
   const video = page.video();
   await ctx.close();
   if (video) await video.saveAs(path.join(OUT_DIR, `${name}.webm`));

@@ -24,7 +24,8 @@ const cspFor = (frameAncestors: string) =>
     "default-src 'self'",
     // challenges.cloudflare.com: the Turnstile bot check (decision 036)
     `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${dev ? " 'unsafe-eval'" : ""}`,
-    "frame-src https://challenges.cloudflare.com",
+    // youtube-nocookie.com: the tutorial videos, played only when opened (decision 044)
+    "frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com",
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${supabase}`,
     "font-src 'self'",

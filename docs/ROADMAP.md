@@ -139,6 +139,7 @@ Split into 6a (in the app) and 6b (production) with a report in between (Levan, 
 
 ## Go-to-market (from IDEAS.docx)
 - [ ] Short, friendly **video tutorial** (2–3 min, Georgian, with subtitles) showing a salon's day in Visito: add a service → booking from Instagram link → SMS reminder → checkout. Send it to prospects.
+- [x] **Video tutorials page** in the app (`/tutorials`, YouTube unlisted via youtube-nocookie, calendar link) — decision 044 (2026-12-09) — [ ] publish the first episodes
 - [ ] Short feature clips (30–60 s each) for Instagram/Facebook
 - [ ] Demo account with realistic seeded data for sales calls
 - [x] Landing page at visito.ge, built into the app instead of Webflow (ka/en/ru, real screenshots, features, "your clients stay yours", prices from /admin/plans, FAQ, trial sign-up) — decision 017 (2026-10-28) — [ ] add the video when it exists

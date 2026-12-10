@@ -21,6 +21,7 @@ import { NewBookingPanel, type CatalogEntry } from "./new-booking-panel";
 import { TimeGrid, type GridColumn } from "./time-grid";
 import { setWaitlistStatus, waitlistMatches, type WaitlistEntry } from "../waitlist-actions";
 import { WaitlistPanel } from "./waitlist-panel";
+import { TutorialLink } from "@/features/tutorials/components/tutorial-link";
 import { missingFollowUp } from "../followup";
 import { noClientKey } from "../client-label";
 
@@ -427,6 +428,7 @@ export function CalendarScreen({
             ))}
           </div>
         )}
+        <TutorialLink slug="calendar" />
         <Button
           variant="outline"
           className="h-11 md:h-9"
